@@ -140,6 +140,41 @@
   .bubble.ai-made { box-shadow: inset 3px 0 0 var(--ai); }
   .chat .note { font-size: 0.8125rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
 
+
+  /* Animated workflows */
+  .flow { margin-top: 3.5rem; border: 1px solid var(--rule); border-radius: 16px; padding: 1.5rem 1.5rem 1.25rem;
+    background: radial-gradient(40rem 18rem at 50% 0%, rgba(140,164,255,0.06), transparent 70%), #0F1C21; }
+  .flow-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem 1.5rem; }
+  .flow-head h4 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+  .flow-head p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+  .scen { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: #0B151A; border: 1px solid var(--rule); }
+  .scen button { font: inherit; font-size: 0.875rem; color: var(--muted); background: none; border: 0; padding: 0.4rem 0.85rem; border-radius: 999px; cursor: pointer; }
+  .scen button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px #2F4A52; }
+  .scen button:hover { color: var(--ink); }
+  .flow-canvas { overflow-x: auto; margin-top: 1.25rem; -webkit-overflow-scrolling: touch; }
+  .flow svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font); }
+  .flow .say { margin: 0.75rem 0 0; font-size: 0.9375rem; color: var(--body); min-height: 1.5em; }
+  .flow .say b { color: var(--ink); font-weight: 600; }
+  .n rect { fill: #132429; stroke: #2B444C; stroke-width: 1.25; transition: stroke 0.3s, fill 0.3s, opacity 0.3s; }
+  .n .t { fill: var(--ink); font-size: 15px; font-weight: 600; }
+  .n .s { fill: var(--muted); font-size: 12px; }
+  .n.ai rect { stroke: rgba(140,164,255,0.55); }
+  .n.ai .s { fill: #A9B9F5; }
+  .n.human rect { stroke: rgba(159,227,201,0.45); }
+  .n.lit rect { stroke: var(--ink); fill: #18303A; filter: url(#glow); }
+  .n.ai.lit rect { stroke: var(--ai); fill: #1A2548; }
+  .n.human.lit rect { stroke: #9FE3C9; fill: #173A33; }
+  .n.down rect { stroke: #E0A458; stroke-dasharray: 4 4; fill: #1D1A14; opacity: 0.75; }
+  .n.down .t { fill: #E0A458; }
+  .e { fill: none; stroke: #2B444C; stroke-width: 1.5; transition: stroke 0.3s; }
+  .e.fb { stroke-dasharray: 5 5; }
+  .e.on { stroke: #6F8A84; }
+  .e.on.ai { stroke: var(--ai); }
+  .e.on.fb { stroke: #E0A458; }
+  .pkt { fill: var(--ink); filter: url(#glow); }
+  .pkt.ai { fill: var(--ai); }
+  .pkt.fb { fill: #E0A458; }
+
   /* Contact */
   .contact { padding: 8rem 0 0; }
   .contact h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
@@ -261,7 +296,13 @@
         <div class="loop off"><h4>Why there's no AI here</h4><p>Every rupiah and signature has to be explainable to an auditor. Deterministic rules and tests do that better than a model.</p></div>
         <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>Next.js 14, TypeScript, Prisma, PostgreSQL, Flutter, Docker, Nginx</dd></dl>
       </div>
+    
     </article>
+    <div class="flow" data-flow="akpjuts">
+      <div class="flow-head"><div><h4>How a project moves</h4><p>From sign-up to a document anyone can verify. Every step is a status the code enforces.</p></div></div>
+      <div class="flow-canvas"></div>
+      <p class="say" aria-live="polite"></p>
+    </div>
 
     <article class="case flip" id="locallytrip">
       <div class="visual"><div class="tilt" data-tilt="right">
@@ -284,7 +325,13 @@
         </div>
         <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>Next.js 16, React 19, Prisma, PostgreSQL, Gemini, Docker</dd></dl>
       </div>
+    
     </article>
+    <div class="flow" data-flow="locallytrip">
+      <div class="flow-head"><div><h4>How translation never goes down</h4><p>Each layer only runs if the one above fails. Try breaking it.</p></div><div class="scen" role="group" aria-label="Scenario"><button type="button" data-i="0" aria-pressed="true">All healthy</button><button type="button" data-i="1" aria-pressed="false">Gemini down</button><button type="button" data-i="2" aria-pressed="false">Gemini + API down</button><button type="button" data-i="3" aria-pressed="false">Everything down</button></div></div>
+      <div class="flow-canvas"></div>
+      <p class="say" aria-live="polite"></p>
+    </div>
 
     <article class="case" id="etalase">
       <div class="visual"><div class="tilt" data-tilt="left">
@@ -302,7 +349,13 @@
         <div class="loop"><h4>AI in the loop</h4><p>A Telegram support agent on Gemini 2.5 Flash, grounded in a knowledge base of plans and payments. It hands payouts and consulting requests to a human, and falls back to a rule-based FAQ if the model is down.</p></div>
         <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>Next.js 14, Auth.js, Prisma, PostgreSQL, n8n, Python, Gemini, Docker</dd></dl>
       </div>
+    
     </article>
+    <div class="flow" data-flow="etalase">
+      <div class="flow-head"><div><h4>How the support agent decides</h4><p>Money questions skip the model. If the model is down, rules answer.</p></div><div class="scen" role="group" aria-label="Scenario"><button type="button" data-i="0" aria-pressed="true">Normal question</button><button type="button" data-i="1" aria-pressed="false">Payout problem</button><button type="button" data-i="2" aria-pressed="false">Model down</button></div></div>
+      <div class="flow-canvas"></div>
+      <p class="say" aria-live="polite"></p>
+    </div>
 
     <article class="case flip" id="asistencuan">
       <div class="visual"><div class="tilt" data-tilt="right">
@@ -324,7 +377,13 @@
         <ul><li>No app to install: sign-up, trial and weekly or monthly plans all run inside WhatsApp.</li></ul>
         <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>WhatsApp bot, generative AI, PostgreSQL, admin dashboard</dd></dl>
       </div>
+    
     </article>
+    <div class="flow" data-flow="asistencuan">
+      <div class="flow-head"><div><h4>How one product becomes a day of content</h4><p>One trending product in, one ready-to-post WhatsApp message out.</p></div></div>
+      <div class="flow-canvas"></div>
+      <p class="say" aria-live="polite"></p>
+    </div>
 
     <article class="case" id="forwarding">
       <div class="visual"><div class="tilt" data-tilt="left">
@@ -342,7 +401,13 @@
         <div class="loop off"><h4>Why there's no AI here</h4><p>Tax and customs documents must be exact every time. The engineering is in the data model and tenant isolation.</p></div>
         <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>Next.js 16, React 19, Prisma, PostgreSQL 16, Docker, Nginx</dd></dl>
       </div>
+    
     </article>
+    <div class="flow" data-flow="forwarding">
+      <div class="flow-head"><div><h4>How tenants stay apart</h4><p>Two companies, one codebase. Every query carries its tenant.</p></div></div>
+      <div class="flow-canvas"></div>
+      <p class="say" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
@@ -400,6 +465,165 @@ if (!reduce) {
   addEventListener('pointermove', (e) => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = e.clientY / innerHeight - 0.5; onScroll(); }, { passive: true });
   updateTilts();
 }
+
+
+/* Animated workflows: nodes, elbow links, packets that travel the active path */
+const NW = 180, NH = 62;
+const FLOWS = {
+  akpjuts: {
+    h: 250,
+    nodes: {
+      a: [20, 20, 'Contractor signs up', 'app.akpjuts.id'], b: [280, 20, 'Documents verified', 'admin · satker desk'],
+      c: [540, 20, 'Contract e-signed', 'HMAC SHA-256'], d: [800, 20, 'Poles geotagged', 'Flutter · GPS + time'],
+      e: [800, 160, 'Progress checked', 'S-curve vs plan'], f: [540, 160, 'Payment released', 'staged terms'],
+      g: [280, 160, 'Audit bundle', '6 PDFs + QR codes'], h: [20, 160, 'Anyone verifies', 'akpjuts.id/verify'],
+    },
+    edges: [['a','b'],['b','c'],['c','d'],['d','e'],['e','f'],['f','g'],['g','h']],
+    scenes: [{ path: ['a','b','c','d','e','f','g','h'], say: '<b>Eight statuses, one direction.</b> Money moves only after the field data checks out.' }],
+  },
+  locallytrip: {
+    h: 330,
+    nodes: {
+      in: [20, 134, 'New story', 'written in Indonesian'],
+      g: [300, 10, 'Gemini models', 'tried in order', 'ai'], m: [300, 92, 'Translation API', 'MyMemory'],
+      hx: [300, 174, 'Heuristic', 'keeps formatting'], o: [300, 256, 'Original text', 'never blank'],
+      out: [800, 134, 'English version', 'Markdown intact'], log: [800, 256, 'Quota log', 'every AI call', 'ai'],
+    },
+    edges: [['in','g','ai'],['g','m','fb'],['m','hx','fb'],['hx','o','fb'],['g','out','ai'],['m','out'],['hx','out'],['o','out'],['g','log','ai']],
+    scenes: [
+      { path: ['in','g','out'], also: ['log'], down: [], say: '<b>Normal day:</b> Gemini translates, the call is logged against the quota.' },
+      { path: ['in','g','m','out'], down: ['g'], say: '<b>Gemini fails:</b> the translation API takes over. Readers never notice.' },
+      { path: ['in','g','m','hx','out'], down: ['g','m'], say: '<b>Both services down:</b> a heuristic pass keeps the layout and fills what it can.' },
+      { path: ['in','g','m','hx','o','out'], down: ['g','m','hx'], say: '<b>Worst case:</b> the original text is shown. Never an empty page.' },
+    ],
+  },
+  etalase: {
+    h: 270,
+    nodes: {
+      msg: [20, 104, 'Seller asks', 'on Telegram'], esc: [260, 104, 'Escalation check', 'rules, no model'],
+      hum: [520, 10, 'Human team', 'payouts, consulting', 'human'], gem: [520, 104, 'Gemini 2.5 Flash', 'grounded in the KB', 'ai'],
+      faq: [520, 198, 'Rule-based FAQ', 'when the model is down'], rep: [800, 104, 'Answer sent', 'same chat'],
+    },
+    edges: [['msg','esc'],['esc','hum'],['esc','gem','ai'],['gem','faq','fb'],['hum','rep'],['gem','rep','ai'],['faq','rep']],
+    scenes: [
+      { path: ['msg','esc','gem','rep'], down: [], say: '<b>"How do I add a custom domain?"</b> The model answers from the knowledge base.' },
+      { path: ['msg','esc','hum','rep'], down: [], say: '<b>"My payout hasn\'t arrived."</b> Money never goes to the model. A person replies.' },
+      { path: ['msg','esc','gem','faq','rep'], down: ['gem'], say: '<b>Model unavailable:</b> the FAQ rules answer instead of an error.' },
+    ],
+  },
+  asistencuan: {
+    h: 290,
+    nodes: {
+      tr: [20, 114, "Today's product", 'trending today'], ai: [270, 114, 'AI writer', 'one prompt, five parts', 'ai'],
+      hk: [530, 0, 'Hook', 'stops the scroll', 'ai'], sh: [530, 76, 'Shot list', 'hands, no face', 'ai'],
+      vo: [530, 152, 'Voiceover', 'read over the clip', 'ai'], cp: [530, 228, 'Caption', 'hashtags included', 'ai'],
+      wa: [800, 114, 'WhatsApp message', 'to every subscriber', 'human'],
+    },
+    edges: [['tr','ai','ai'],['ai','hk','ai'],['ai','sh','ai'],['ai','vo','ai'],['ai','cp','ai'],['hk','wa','ai'],['sh','wa','ai'],['vo','wa','ai'],['cp','wa','ai']],
+    scenes: [{ path: ['tr','ai',['hk','sh','vo','cp'],'wa'], say: '<b>One product in, one message out.</b> Sellers just record and post.' }],
+  },
+  forwarding: {
+    h: 270,
+    nodes: {
+      ta: [20, 20, 'pt-a.sistem…', 'tenant subdomain'], tb: [20, 188, 'pt-b.sistem…', 'tenant subdomain'],
+      mw: [240, 104, 'Edge middleware', 'resolves the tenant'], q: [460, 104, 'Scoped query', 'WHERE tenantId = …'],
+      job: [680, 20, 'Job file', 'AWB · BL · DO as PDF'], inv: [680, 188, 'Invoice', 'freight VAT applied'],
+    },
+    edges: [['ta','mw'],['tb','mw'],['mw','q'],['q','job'],['q','inv']],
+    scenes: [
+      { path: ['ta','mw','q','job'], say: '<b>Company A</b> opens a job file. Only A\'s rows are reachable.' },
+      { path: ['tb','mw','q','inv'], say: '<b>Company B</b> issues an invoice through the same code, isolated by tenant.' },
+    ], auto: true,
+  },
+};
+const SVGNS = 'http://www.w3.org/2000/svg';
+const el = (n, a = {}, parent) => { const e = document.createElementNS(SVGNS, n); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+function elbow(A, B) {
+  const [ax, ay] = A, [bx, by] = B;
+  if (ax === bx) { const x = ax + NW / 2; return by > ay ? `M${x} ${ay + NH}V${by}` : `M${x} ${ay}V${by + NH}`; }
+  const fwd = bx > ax;
+  const x1 = fwd ? ax + NW : ax, x2 = fwd ? bx : bx + NW, y1 = ay + NH / 2, y2 = by + NH / 2;
+  const mx = (x1 + x2) / 2;
+  return y1 === y2 ? `M${x1} ${y1}H${x2}` : `M${x1} ${y1}H${mx - 10}Q${mx} ${y1} ${mx} ${y1 + Math.sign(y2 - y1) * 10}V${y2 - Math.sign(y2 - y1) * 10}Q${mx} ${y2} ${mx + (fwd ? 10 : -10)} ${y2}H${x2}`;
+}
+function buildFlow(box) {
+  const def = FLOWS[box.dataset.flow];
+  const svg = el('svg', { viewBox: `0 0 990 ${def.h}`, role: 'img', 'aria-label': box.querySelector('h4').textContent });
+  const defs = el('defs', {}, svg);
+  const f = el('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+  el('feGaussianBlur', { stdDeviation: '3', result: 'b' }, f);
+  const m = el('feMerge', {}, f); el('feMergeNode', { in: 'b' }, m); el('feMergeNode', { in: 'SourceGraphic' }, m);
+  const eg = el('g', {}, svg), ng = el('g', {}, svg), pg = el('g', {}, svg);
+  const edges = {};
+  for (const [a, b, kind] of def.edges) {
+    const p = el('path', { d: elbow(def.nodes[a], def.nodes[b]), class: 'e' + (kind ? ' ' + kind : '') }, eg);
+    edges[a + '>' + b] = p;
+  }
+  const nodes = {};
+  for (const [id, [x, y, t, sub, kind]] of Object.entries(def.nodes)) {
+    const g = el('g', { class: 'n' + (kind ? ' ' + kind : ''), transform: `translate(${x} ${y})` }, ng);
+    el('rect', { width: NW, height: NH, rx: 12 }, g);
+    el('text', { x: 14, y: 27, class: 't' }, g).textContent = t;
+    el('text', { x: 14, y: 46, class: 's' }, g).textContent = sub;
+    nodes[id] = g;
+  }
+  box.querySelector('.flow-canvas').appendChild(svg);
+  const say = box.querySelector('.say');
+  let scene = 0, token = 0;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  function reset(sc) {
+    Object.values(nodes).forEach((n) => n.classList.remove('lit', 'down'));
+    Object.values(edges).forEach((e) => e.classList.remove('on'));
+    (sc.down || []).forEach((id) => nodes[id].classList.add('down'));
+    say.innerHTML = sc.say;
+  }
+  async function travel(path, my) {
+    const kind = path.classList.contains('ai') ? 'ai' : path.classList.contains('fb') ? 'fb' : '';
+    path.classList.add('on');
+    if (reduce) return;
+    const dot = el('circle', { r: 4.5, class: 'pkt ' + kind }, pg);
+    const len = path.getTotalLength(), dur = Math.max(450, len * 2.2), t0 = performance.now();
+    await new Promise((res) => {
+      const step = (t) => {
+        if (my !== token) { dot.remove(); return res(); }
+        const k = Math.min(1, (t - t0) / dur), pt = path.getPointAtLength(len * k);
+        dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+        k < 1 ? requestAnimationFrame(step) : (dot.remove(), res());
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  async function play(i) {
+    const my = ++token, sc = def.scenes[i];
+    reset(sc);
+    const steps = sc.path;
+    const first = [].concat(steps[0]); first.forEach((id) => nodes[id].classList.add('lit'));
+    if (reduce) { steps.flat().forEach((id) => nodes[id].classList.add('lit')); for (let k = 1; k < steps.length; k++) for (const a of [].concat(steps[k - 1])) for (const b of [].concat(steps[k])) edges[a + '>' + b]?.classList.add('on'); (sc.also || []).forEach((id) => nodes[id].classList.add('lit')); return; }
+    for (let k = 1; k < steps.length && my === token; k++) {
+      const from = [].concat(steps[k - 1]), to = [].concat(steps[k]);
+      const runs = [];
+      for (const a of from) for (const b of to) if (edges[a + '>' + b]) runs.push(travel(edges[a + '>' + b], my));
+      if (k === 1 && sc.also) for (const id of sc.also) for (const a of from) if (edges[a + '>' + id]) runs.push(travel(edges[a + '>' + id], my).then(() => nodes[id].classList.add('lit')));
+      await Promise.all(runs);
+      if (my !== token) return;
+      to.forEach((id) => nodes[id].classList.add('lit'));
+      await wait(180);
+    }
+    await wait(2200);
+    if (my !== token) return;
+    if (def.auto || def.scenes.length === 1) { scene = (scene + 1) % def.scenes.length; setPressed(); play(scene); }
+    else play(scene);
+  }
+  const btns = [...box.querySelectorAll('.scen button')];
+  function setPressed() { btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === scene))); }
+  btns.forEach((b) => b.addEventListener('click', () => { scene = +b.dataset.i; setPressed(); play(scene); }));
+  let started = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !started) { started = true; play(scene); }
+    else if (!e.isIntersecting && started) { started = false; token++; }
+  }, { threshold: 0.25 }).observe(box);
+}
+document.querySelectorAll('.flow').forEach(buildFlow);
 
 /* Hero: the five systems as a live 3D map around one core.
    Blue nodes have AI in the loop; data pulses travel along their links. */
