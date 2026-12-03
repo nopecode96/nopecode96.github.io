@@ -4,362 +4,511 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novy L · Fullstack engineer, 20+ years, building with AI</title>
-<meta name="description" content="Portfolio of Novy L (Nope Code): five production systems, from a national contractor platform to AI-assisted marketplaces. Open to remote and relocation roles.">
+<meta name="description" content="Portfolio of Novy L (Nope Code): five production systems, solo-built, three with AI in the loop. Open to remote and relocation roles.">
+<meta name="theme-color" content="#0D171B">
+<meta property="og:title" content="Novy L · Twenty years of shipping software. Now with AI in the loop.">
+<meta property="og:description" content="Five production systems, solo-built, three with AI in the loop.">
+<meta property="og:image" content="https://nopecode96.github.io/assets/akpjuts.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #F1F3EF;
-    --ink: #1B2320;
-    --muted: #5A6660;
-    --rule: #C8D0CA;
-    --ai: #2F48D1;
-    --ai-wash: #E2E7FB;
-    --sans: "Familjen Grotesk", system-ui, sans-serif;
-    --serif: "Newsreader", Georgia, serif;
-    --measure: 40rem;
+    --bg: #0D171B;
+    --surface: #132228;
+    --ink: #E9EFED;
+    --body: #C9D4D0;
+    --muted: #8EA39D;
+    --rule: #233840;
+    --ai: #8CA4FF;
+    --ai-glow: rgba(140, 164, 255, 0.16);
+    --font: "Familjen Grotesk", system-ui, -apple-system, sans-serif;
+    --measure: 38rem;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--serif);
-    font-size: 1.1875rem;
-    line-height: 1.6;
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 1.125rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
-  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
   a:hover { color: var(--ai); }
-  a:focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; border-radius: 3px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; position: relative; }
 
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  /* Header */
+  .top { position: absolute; inset: 0 0 auto 0; z-index: 3; }
+  .top .wrap { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.5rem; }
+  .brand { font-weight: 700; text-decoration: none; font-size: 1.0625rem; }
+  .top nav a { margin-left: 1.5rem; text-decoration: none; color: var(--muted); font-size: 1rem; }
+  .top nav a:hover { color: var(--ink); }
 
-  /* Masthead */
-  .top {
-    display: flex; justify-content: space-between; align-items: baseline;
-    padding: 1.5rem 0; font-family: var(--sans); font-size: 1rem;
-  }
-  .top nav a { margin-left: 1.25rem; text-decoration: none; color: var(--muted); }
-  .top nav a:hover { color: var(--ai); }
-  .brand { font-weight: 700; text-decoration: none; }
-
-  /* Hero */
-  .hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--rule); }
+  /* Hero with the 3D system map */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: 0;
+    background: radial-gradient(60rem 40rem at 75% 45%, rgba(140,164,255,0.10), transparent 65%), var(--bg); }
+  #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero .wrap { z-index: 2; width: 100%; padding-top: 6rem; padding-bottom: 4rem; pointer-events: none; }
+  .hero .wrap a { pointer-events: auto; }
   .hero h1 {
-    font-family: var(--sans); font-weight: 600;
-    font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.04;
-    letter-spacing: -0.02em; margin: 0; max-width: 19ch; text-wrap: balance;
+    font-weight: 600; font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: 1.0;
+    letter-spacing: -0.03em; margin: 0; max-width: 13ch; text-wrap: balance;
   }
-  .hero .lede { max-width: var(--measure); margin: 1.75rem 0 0; color: var(--ink); }
-  .hero .avail {
-    font-family: var(--sans); font-size: 1rem; color: var(--muted);
-    margin: 1.5rem 0 0; max-width: var(--measure);
+  .hero .lede { max-width: 34rem; margin: 1.75rem 0 0; color: var(--body); font-size: 1.25rem; line-height: 1.55; }
+  .hero .avail { margin: 1.25rem 0 0; color: var(--muted); max-width: 34rem; font-size: 1rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 2.25rem; align-items: center; }
+  .btn {
+    display: inline-block; padding: 0.8rem 1.3rem; border-radius: 999px; background: var(--ink); color: var(--bg);
+    text-decoration: none; font-weight: 600; font-size: 1rem;
   }
+  .btn:hover { background: var(--ai); color: var(--bg); }
+  .legend { display: flex; gap: 1.25rem; margin-top: 2.5rem; font-size: 0.9375rem; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.45rem; vertical-align: 0.05em; }
+  .legend .k-ai::before { background: var(--ai); box-shadow: 0 0 10px var(--ai); }
+  .legend .k-core::before { background: #6F8A84; }
 
-  /* The production board: the five live systems */
-  .board { margin: 3rem 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  /* Production board */
+  .board-wrap { position: relative; z-index: 2; }
+  .board { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
   .board li {
-    display: grid; grid-template-columns: 15rem 1fr auto; gap: 1rem;
-    align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid var(--rule);
-    font-family: var(--sans); font-size: 1.0625rem;
+    display: grid; grid-template-columns: 15rem 1fr auto; gap: 1rem; align-items: baseline;
+    padding: 1rem 0; border-bottom: 1px solid var(--rule);
   }
-  .board a.domain { font-weight: 600; text-decoration: none; }
-  .board a.domain:hover { text-decoration: underline; }
+  .board a { font-weight: 600; text-decoration: none; }
   .board .what { color: var(--muted); }
-  .board .ai-flag { color: var(--ai); font-weight: 600; white-space: nowrap; }
-  .board .ai-flag.none { color: var(--muted); font-weight: 400; }
+  .board .flag { white-space: nowrap; color: var(--muted); font-size: 1rem; }
+  .board .flag.ai { color: var(--ai); font-weight: 600; }
 
-  /* Section heads */
-  section { padding: 4rem 0 1rem; }
-  h2 {
-    font-family: var(--sans); font-weight: 600; font-size: 2rem;
-    letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 1.25rem;
-  }
-  .intro { max-width: var(--measure); margin: 0 0 2.5rem; }
+  .block { padding: 7rem 0 0; }
+  h2 { font-weight: 600; font-size: clamp(2rem, 3.6vw, 2.75rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 1.25rem; }
+  .intro { max-width: var(--measure); color: var(--body); margin: 0 0 3rem; }
 
   /* Principles */
-  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; max-width: 56rem; }
-  .principles h3 { font-family: var(--sans); font-size: 1.1875rem; font-weight: 600; margin: 0 0 0.35rem; }
-  .principles p { margin: 0; color: var(--ink); }
-  .principles .seen { display: block; margin-top: 0.4rem; font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); }
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+  .principles > div { background: var(--bg); padding: 2rem; transition: background 0.3s; }
+  .principles > div:hover { background: var(--surface); }
+  .principles h3 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.5rem; }
+  .principles p { margin: 0; color: var(--body); }
+  .principles .seen { display: block; margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
 
   /* Case studies */
-  .case {
-    display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem;
-    padding: 3rem 0; border-top: 1px solid var(--rule);
-  }
-  .case:first-of-type { border-top: 2px solid var(--ink); }
-  .meta { font-family: var(--sans); font-size: 1rem; }
-  .meta h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin: 0 0 0.5rem; }
-  .meta .links a { display: block; color: var(--muted); }
-  .meta .links a:hover { color: var(--ai); }
-  .meta dl { margin: 1.5rem 0 0; }
-  .meta dt { color: var(--muted); font-size: 0.9375rem; }
-  .meta dd { margin: 0 0 0.85rem; }
-  .story { max-width: var(--measure); }
-  .story > p:first-child { margin-top: 0; font-size: 1.3125rem; line-height: 1.45; }
-  .story ul { padding-left: 1.2rem; margin: 0.5rem 0 1rem; }
-  .story li { margin-bottom: 0.4rem; }
-  .story h4 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; margin: 1.75rem 0 0.25rem; }
-
-  /* The one bold device: AI-in-the-loop passages */
-  .loop {
-    position: relative; margin: 1.75rem 0; padding: 1.1rem 1.25rem 1.1rem 1.5rem;
-    background: var(--ai-wash); border-left: 4px solid var(--ai);
-  }
-  .loop h4 { margin-top: 0; color: var(--ai); }
-  .loop p:last-child, .loop ul:last-child { margin-bottom: 0; }
-  .loop.off { background: transparent; border-left-color: var(--rule); }
+  .case { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 4rem; align-items: start; padding: 6rem 0 0; }
+  .case.flip .visual { order: 2; }
+  .case h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; margin: 0; }
+  .domains { margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 1rem; }
+  .domains a { color: var(--muted); }
+  .case .lead { font-size: 1.25rem; line-height: 1.5; margin: 1.5rem 0 0; }
+  .case ul { padding-left: 1.1rem; margin: 1rem 0 0; color: var(--body); }
+  .case li { margin-bottom: 0.45rem; }
+  .case li::marker { color: var(--muted); }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; margin: 1.75rem 0 0; font-size: 0.9375rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .loop { margin: 1.75rem 0 0; padding: 1.25rem 1.4rem; border-radius: 12px; border: 1px solid rgba(140,164,255,0.35);
+    background: linear-gradient(180deg, var(--ai-glow), rgba(140,164,255,0.04)); }
+  .loop h4 { margin: 0 0 0.4rem; font-size: 1rem; font-weight: 600; color: var(--ai); }
+  .loop p, .loop ul { margin: 0; color: #D5DDF8; }
+  .loop.off { border-color: var(--rule); background: transparent; }
   .loop.off h4 { color: var(--muted); }
+  .loop.off p { color: var(--body); }
 
-  /* AK-PJUTS routing sketch */
-  .routes { margin: 1.25rem 0 0.5rem; font-family: var(--sans); font-size: 0.9375rem; }
-  .routes .core { border: 1.5px solid var(--ink); padding: 0.6rem 0.9rem; display: inline-block; font-weight: 600; }
-  .routes .fan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.1rem; position: relative; }
-  .routes .fan::before { content: ""; position: absolute; left: 0; right: 0; top: -0.55rem; border-top: 1px solid var(--muted); }
-  .routes .fan div { border: 1px solid var(--rule); background: #fff; padding: 0.5rem 0.6rem; position: relative; }
-  .routes .fan div::before { content: ""; position: absolute; left: 50%; top: -0.6rem; height: 0.6rem; border-left: 1px solid var(--muted); }
-  .routes .fan b { display: block; font-weight: 600; }
-  .routes .fan span { color: var(--muted); }
+  /* Visuals: screenshots on a 3D stage that straightens as you scroll */
+  .visual { perspective: 1400px; position: sticky; top: 14vh; }
+  .tilt { transform-style: preserve-3d; will-change: transform; }
+  .shot { border-radius: 12px; overflow: hidden; border: 1px solid #2B444C; background: var(--surface);
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7); }
+  .shot .bar { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.8rem; border-bottom: 1px solid #22383F; font-size: 0.8125rem; color: var(--muted); }
+  .shot .bar i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #2F4A52; }
+  .shot .bar span { margin-left: 0.5rem; }
+  .floaty { filter: drop-shadow(0 40px 50px rgba(0,0,0,0.55)); }
+
+  /* Locallytrip: three cards fanned in depth */
+  .stack { position: relative; aspect-ratio: 1.25; transform-style: preserve-3d; }
+  .stack img { position: absolute; width: 56%; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.5)); }
+  .stack .s1 { left: 0; top: 18%; transform: translateZ(-60px) rotate(-6deg); }
+  .stack .s2 { left: 22%; top: 0; width: 58%; transform: translateZ(40px); z-index: 2; }
+  .stack .s3 { right: 0; top: 30%; transform: translateZ(-20px) rotate(5deg); }
+
+  /* AsistenCuan: the daily message, assembled live */
+  .chat { max-width: 24rem; margin: 0 auto; padding: 1.25rem; border-radius: 22px; background: #0F1D21; border: 1px solid #2B444C;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7); }
+  .chat .who { font-size: 0.875rem; color: var(--muted); padding: 0 0.25rem 0.75rem; border-bottom: 1px solid #22383F; margin-bottom: 0.9rem; }
+  .bubble { background: #1B3A33; color: #E3F1EC; padding: 0.7rem 0.9rem; border-radius: 14px 14px 14px 4px; margin: 0 2.5rem 0.6rem 0; font-size: 0.9375rem; line-height: 1.45; }
+  .bubble b { display: block; font-weight: 600; color: #9FE3C9; font-size: 0.8125rem; margin-bottom: 0.15rem; }
+  .bubble.ai-made { box-shadow: inset 3px 0 0 var(--ai); }
+  .chat .note { font-size: 0.8125rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
 
   /* Contact */
-  .contact { padding: 4rem 0 5rem; border-top: 2px solid var(--ink); margin-top: 3rem; }
-  .contact p { max-width: var(--measure); }
-  .contact .ways { font-family: var(--sans); font-size: 1.125rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 1.5rem; }
-  footer { font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); padding: 0 0 3rem; }
+  .contact { padding: 8rem 0 0; }
+  .contact h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+  .contact p { max-width: var(--measure); color: var(--body); }
+  .ways { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 2rem; align-items: center; }
+  .ways a:not(.btn) { color: var(--muted); }
+  footer { color: var(--muted); font-size: 0.9375rem; padding: 3rem 0; border-top: 1px solid var(--rule); margin-top: 5rem; }
 
-  @media (max-width: 52rem) {
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .bubble { opacity: 0; transform: translateY(8px) scale(0.98); }
+    .js .chat.play .bubble { animation: pop 0.45s ease forwards; }
+    .js .chat.play .bubble:nth-child(3) { animation-delay: 0.6s; }
+    .js .chat.play .bubble:nth-child(4) { animation-delay: 1.3s; }
+    .js .chat.play .bubble:nth-child(5) { animation-delay: 2.0s; }
+    .js .chat.play .bubble:nth-child(6) { animation-delay: 2.7s; }
+    @keyframes pop { to { opacity: 1; transform: none; } }
+  }
+
+  @media (max-width: 54rem) {
     .board li { grid-template-columns: 1fr auto; }
     .board .what { grid-column: 1 / -1; grid-row: 2; }
-    .case { grid-template-columns: 1fr; gap: 1.5rem; }
     .principles { grid-template-columns: 1fr; }
-    .routes .fan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .routes .fan::before, .routes .fan div::before { display: none; }
+    .case, .case.flip { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 5rem; }
+    .case.flip .visual { order: 0; }
     .top nav a:not(:last-child) { display: none; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .board li { animation: rise 0.5s ease-out both; }
-    .board li:nth-child(2) { animation-delay: 0.06s; }
-    .board li:nth-child(3) { animation-delay: 0.12s; }
-    .board li:nth-child(4) { animation-delay: 0.18s; }
-    .board li:nth-child(5) { animation-delay: 0.24s; }
-    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .hero h1 { max-width: 11ch; }
+    #scene { opacity: 0.35; }
+    .visual { position: static; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-
 <header class="top">
-  <a class="brand" href="#">Nope Code</a>
-  <nav aria-label="Main">
-    <a href="#ai">How I use AI</a>
-    <a href="#work">Work</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <div class="wrap">
+    <a class="brand" href="#">Nope Code</a>
+    <nav aria-label="Main">
+      <a href="#ai">How I use AI</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 <section class="hero" aria-labelledby="hero-title">
-  <h1 id="hero-title">Twenty years of shipping software. Now with AI in the loop.</h1>
-  <p class="lede">I'm Novy L, a fullstack engineer. I design, build and run whole products on my own, from database to deployment. Below are five systems I built that are live in production. Where AI is part of them, I show exactly where it sits and what happens when it fails.</p>
-  <p class="avail">Based in Indonesia. Open to fully remote roles (worldwide or APAC) and to relocation to Australia, the US or Europe.</p>
-
-  <ul class="board" aria-label="Systems in production">
-    <li><a class="domain" href="#akpjuts">akpjuts.id</a><span class="what">National contractor platform, four surfaces in one codebase</span><span class="ai-flag none">No AI by design</span></li>
-    <li><a class="domain" href="#locallytrip">locallytrip.com</a><span class="what">Travel marketplace and community</span><span class="ai-flag">AI builder + translation</span></li>
-    <li><a class="domain" href="#etalase">etalase.online</a><span class="what">Link-in-bio storefront for creators and small shops</span><span class="ai-flag">AI support agent</span></li>
-    <li><a class="domain" href="#asistencuan">asistencuan.shop</a><span class="what">WhatsApp assistant for affiliate sellers</span><span class="ai-flag">AI content engine</span></li>
-    <li><a class="domain" href="#forwarding">sistemforwarding.com</a><span class="what">Multi-tenant ERP for freight forwarders</span><span class="ai-flag none">No AI by design</span></li>
-  </ul>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 id="hero-title">Twenty years of shipping software. Now with AI in the loop.</h1>
+    <p class="lede">I'm Novy L, a fullstack engineer. I design, build and run whole products on my own, from database to deployment. Five of them are live right now.</p>
+    <p class="avail">Based in Indonesia. Open to fully remote roles (worldwide or APAC) and to relocation to Australia, the US or Europe.</p>
+    <div class="actions">
+      <a class="btn" href="#work">See the systems</a>
+      <a href="mailto:nopecode96@gmail.com">nopecode96@gmail.com</a>
+    </div>
+    <div class="legend" aria-hidden="true"><span class="k-ai">AI in the loop</span><span class="k-core">Deterministic core</span></div>
+  </div>
 </section>
 
-<section id="ai" aria-labelledby="ai-title">
-  <h2 id="ai-title">How I use AI</h2>
-  <p class="intro">AI writes a lot of my code now, and it runs inside some of my products. Two decades of fixing production incidents shape where I let it in. These rules come from the systems below, not from a slide deck.</p>
-  <div class="principles">
-    <div>
-      <h3>Every model call has a way down</h3>
-      <p>If the model is slow, rate-limited or gone, the feature degrades to something simpler instead of breaking.</p>
-      <span class="seen">In Locallytrip's translator and Etalase's support agent</span>
-    </div>
-    <div>
-      <h3>Output must fit the schema</h3>
-      <p>Generated content goes into a structure the app already validates, so the rest of the system never trusts free text.</p>
-      <span class="seen">In Locallytrip's experience builder</span>
-    </div>
-    <div>
-      <h3>People take the hard cases</h3>
-      <p>An assistant should know when to hand off. Money, payouts and anything legal go to a human.</p>
-      <span class="seen">In Etalase's escalation rules</span>
-    </div>
-    <div>
-      <h3>Money and signatures stay deterministic</h3>
-      <p>Payment releases and signed documents need logic an auditor can replay. That's ordinary code, tested end to end.</p>
-      <span class="seen">In AK-PJUTS and SistemForwarding</span>
+<div class="wrap board-wrap">
+  <ul class="board reveal" aria-label="Systems in production">
+    <li><a href="#akpjuts">akpjuts.id</a><span class="what">National contractor platform, four surfaces in one codebase</span><span class="flag">No AI by design</span></li>
+    <li><a href="#locallytrip">locallytrip.com</a><span class="what">Travel marketplace and community</span><span class="flag ai">AI builder + translation</span></li>
+    <li><a href="#etalase">etalase.online</a><span class="what">Link-in-bio storefront for creators and small shops</span><span class="flag ai">AI support agent</span></li>
+    <li><a href="#asistencuan">asistencuan.shop</a><span class="what">WhatsApp assistant for affiliate sellers</span><span class="flag ai">AI content engine</span></li>
+    <li><a href="#forwarding">sistemforwarding.com</a><span class="what">Multi-tenant ERP for freight forwarders</span><span class="flag">No AI by design</span></li>
+  </ul>
+</div>
+
+<section class="block" id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <h2 id="ai-title" class="reveal">How I use AI</h2>
+    <p class="intro reveal">AI writes a lot of my code now, and it runs inside three of my products. Two decades of production incidents shape where I let it in. These rules come from the systems below.</p>
+    <div class="principles reveal">
+      <div>
+        <h3>Every model call has a way down</h3>
+        <p>If the model is slow, rate-limited or gone, the feature falls back to something simpler instead of breaking.</p>
+        <span class="seen">Locallytrip's translator, Etalase's support agent</span>
+      </div>
+      <div>
+        <h3>Output must fit the schema</h3>
+        <p>Generated content lands in a structure the app already validates, so the rest of the system never trusts free text.</p>
+        <span class="seen">Locallytrip's experience builder</span>
+      </div>
+      <div>
+        <h3>People take the hard cases</h3>
+        <p>An assistant should know when to hand off. Money, payouts and anything legal go to a human.</p>
+        <span class="seen">Etalase's escalation rules</span>
+      </div>
+      <div>
+        <h3>Money and signatures stay deterministic</h3>
+        <p>Payment releases and signed documents need logic an auditor can replay. That's ordinary code, tested end to end.</p>
+        <span class="seen">AK-PJUTS, SistemForwarding</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="work" aria-labelledby="work-title">
-  <h2 id="work-title">Work</h2>
+<section class="block" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 id="work-title" class="reveal">The systems</h2>
 
-  <article class="case" id="akpjuts">
-    <div class="meta">
-      <h3>AK-PJUTS</h3>
-      <div class="links">
-        <a href="https://akpjuts.id">akpjuts.id</a>
-        <a href="https://app.akpjuts.id">app.akpjuts.id</a>
-        <a href="https://admin.akpjuts.id">admin.akpjuts.id</a>
-        <a href="https://dpd.akpjuts.id">dpd.akpjuts.id</a>
-      </div>
-      <dl>
-        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
-        <dt>Stack</dt><dd>Next.js 14, TypeScript, Prisma, PostgreSQL, Flutter, Docker, Nginx</dd>
-      </dl>
-    </div>
-    <div class="story">
-      <p>An Indonesian association of solar street-lighting contractors needed one system to register contractors, sign contracts, track field work across 38 provinces and release funds only when work was proven.</p>
-      <h4>One codebase, four front doors</h4>
-      <p>Middleware routes each domain to its own surface, so contractors, staff, regional boards and the public share one data model without seeing each other's screens.</p>
-      <div class="routes" aria-hidden="true">
-        <div class="core">Next.js monorepo + PostgreSQL</div>
-        <div class="fan">
-          <div><b>akpjuts.id</b><span>Public portal, document check</span></div>
-          <div><b>app.</b><span>Contractor PWA</span></div>
-          <div><b>admin.</b><span>Association &amp; treasury</span></div>
-          <div><b>dpd.</b><span>Regional boards</span></div>
-        </div>
-      </div>
-      <h4>What makes it trustworthy</h4>
-      <ul>
-        <li>Contracts and membership cards are signed with HMAC SHA-256; every official PDF carries a QR code anyone can verify without logging in.</li>
-        <li>Field crews log each pole with GPS coordinates and timestamp watermarks, from foundation to working lamp, through a Flutter app.</li>
-        <li>Payments are released in stages only after physical progress is verified; a one-click bundle compiles the six documents an audit needs.</li>
-        <li>Regional data covers 83,821 villages, with indexed autocomplete. End-to-end tests cover the full lifecycle and data isolation between roles.</li>
-      </ul>
-      <div class="loop off">
-        <h4>Why there's no AI here</h4>
-        <p>Every rupiah and every signature in this system has to be explainable to an auditor. Deterministic rules and end-to-end tests do that job better than a model would.</p>
-      </div>
-    </div>
-  </article>
-
-  <article class="case" id="locallytrip">
-    <div class="meta">
-      <h3>Locallytrip</h3>
-      <div class="links"><a href="https://locallytrip.com">locallytrip.com</a></div>
-      <dl>
-        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
-        <dt>Stack</dt><dd>Next.js 16, React 19, Prisma, PostgreSQL, Gemini, Docker</dd>
-      </dl>
-    </div>
-    <div class="story">
-      <p>A marketplace and community that connects travellers with local hosts in Indonesia, with reviews, forums, meetups and a points economy that rewards contribution.</p>
-      <div class="loop">
-        <h4>AI in the loop</h4>
+    <article class="case" id="akpjuts">
+      <div class="visual"><div class="tilt" data-tilt="left">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>admin.akpjuts.id</span></div>
+          <img src="assets/akpjuts.webp" width="1600" height="900" loading="lazy" alt="AK-PJUTS admin dashboard: accountability matrix with project quotas, audit status and a one-click national report button"></div>
+      </div></div>
+      <div class="text reveal">
+        <h3>AK-PJUTS</h3>
+        <p class="domains"><a href="https://akpjuts.id">akpjuts.id</a><a href="https://app.akpjuts.id">app.</a><a href="https://admin.akpjuts.id">admin.</a><a href="https://dpd.akpjuts.id">dpd.</a></p>
+        <p class="lead">One system for an association of solar street-lighting contractors: registration, signed contracts, field tracking across 38 provinces, and funds released only when work is proven.</p>
         <ul>
-          <li><strong>Experience builder.</strong> A host types a few lines; Gemini drafts the itinerary, inclusions, preparation notes and description as structured JSON that matches the catalog schema.</li>
-          <li><strong>Two-way translation.</strong> Stories, forum threads and reviews switch between Indonesian and English while keeping headings, links and lists intact.</li>
-          <li><strong>A way down.</strong> Translation tries several Gemini models, then a translation API, then a simple fallback, and finally shows the original. Every AI call is logged against a quota tracker.</li>
+          <li>One Next.js codebase serves four domains through middleware: public portal, contractor app, admin and regional boards.</li>
+          <li>Contracts and member cards signed with HMAC SHA-256; every official PDF carries a QR code anyone can verify.</li>
+          <li>Field crews log each pole with GPS and timestamp watermarks from a Flutter app.</li>
+          <li>Staged payments, a one-click six-document audit bundle, and end-to-end tests for the full lifecycle.</li>
         </ul>
+        <div class="loop off"><h4>Why there's no AI here</h4><p>Every rupiah and signature has to be explainable to an auditor. Deterministic rules and tests do that better than a model.</p></div>
+        <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>Next.js 14, TypeScript, Prisma, PostgreSQL, Flutter, Docker, Nginx</dd></dl>
       </div>
-      <h4>Also inside</h4>
-      <ul>
-        <li>Two point systems: XP for reputation and LTP for rewards that can be redeemed for discounts.</li>
-        <li>Host onboarding, bookings, and a rich-text editor for travel stories.</li>
-      </ul>
-    </div>
-  </article>
+    </article>
 
-  <article class="case" id="etalase">
-    <div class="meta">
-      <h3>etalase.online</h3>
-      <div class="links"><a href="https://etalase.online">etalase.online</a></div>
-      <dl>
-        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
-        <dt>Stack</dt><dd>Next.js 14, Auth.js, Prisma, PostgreSQL, n8n, Python, Gemini, Docker</dd>
-      </dl>
-    </div>
-    <div class="story">
-      <p>A link-in-bio storefront for creators and small businesses in Southeast Asia. Each seller gets a catalog page at their own subdomain or custom domain.</p>
-      <h4>Three ways to sell from one page</h4>
-      <ul>
-        <li>Direct checkout with QRIS or PayPal.</li>
-        <li>Links out to TikTok Shop, Shopee, Lazada or Tokopedia, with click tracking.</li>
-        <li>Order by chat on WhatsApp, LINE, Zalo or Messenger, with a pre-filled message and no commission.</li>
-      </ul>
-      <p>The interface ships in five languages and seven currencies. After payment, an n8n workflow sends the receipt and product link to the buyer on WhatsApp.</p>
-      <div class="loop">
-        <h4>AI in the loop</h4>
-        <p>Support runs through an AI agent on Telegram, built on Gemini 2.5 Flash and grounded in a knowledge base of plans, prices and payment options. It detects payout problems, consulting requests and asks for a human, and hands those to the team. When the model is unavailable, a rule-based FAQ answers instead.</p>
+    <article class="case flip" id="locallytrip">
+      <div class="visual"><div class="tilt" data-tilt="right">
+        <div class="stack">
+          <img class="s1" src="assets/lt-forums.webp" width="532" height="348" loading="lazy" alt="Locallytrip community forums illustration">
+          <img class="s2" src="assets/lt-experiences.webp" width="600" height="600" loading="lazy" alt="Locallytrip travel experiences illustration">
+          <img class="s3" src="assets/lt-meetups.webp" width="600" height="504" loading="lazy" alt="Locallytrip meetups illustration">
+        </div>
+      </div></div>
+      <div class="text reveal">
+        <h3>Locallytrip</h3>
+        <p class="domains"><a href="https://locallytrip.com">locallytrip.com</a></p>
+        <p class="lead">A marketplace and community that connects travellers with local hosts in Indonesia, with forums, meetups and a points economy that rewards contribution.</p>
+        <div class="loop"><h4>AI in the loop</h4>
+          <ul>
+            <li>A host types a few lines; Gemini drafts the itinerary, inclusions and description as JSON that matches the catalog schema.</li>
+            <li>Stories, threads and reviews switch between Indonesian and English with headings, links and lists intact.</li>
+            <li>Translation falls back through several models, then a translation API, then the original. Every call is logged against a quota.</li>
+          </ul>
+        </div>
+        <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>Next.js 16, React 19, Prisma, PostgreSQL, Gemini, Docker</dd></dl>
       </div>
-    </div>
-  </article>
+    </article>
 
-  <article class="case" id="asistencuan">
-    <div class="meta">
-      <h3>AsistenCuan</h3>
-      <div class="links"><a href="https://asistencuan.shop">asistencuan.shop</a></div>
-      <dl>
-        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
-        <dt>Stack</dt><dd>WhatsApp bot, generative AI, PostgreSQL, admin dashboard</dd>
-      </dl>
-    </div>
-    <div class="story">
-      <p>A WhatsApp assistant for people who sell as TikTok and Shopee affiliates but don't know what to post.</p>
-      <ul>
-        <li>Each day it sends trending products worth promoting.</li>
-        <li>For each product, a short-video plan: the hook, the shots, and a voiceover, so sellers never need to show their face.</li>
-        <li>Ready-to-post captions and hashtags for TikTok, Shopee and Facebook.</li>
-      </ul>
-      <div class="loop">
-        <h4>AI in the loop</h4>
-        <p>AI writes the daily content: it picks product angles, drafts each short-video script with its hook, shot list and voiceover, and writes the captions. Sellers receive it as a ready-to-use message in WhatsApp.</p>
+    <article class="case" id="etalase">
+      <div class="visual"><div class="tilt" data-tilt="left">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>etalase.online</span></div>
+          <img src="assets/etalase.webp" width="1200" height="630" loading="lazy" alt="etalase.online landing page with a phone showing a creator's storefront"></div>
+      </div></div>
+      <div class="text reveal">
+        <h3>etalase.online</h3>
+        <p class="domains"><a href="https://etalase.online">etalase.online</a></p>
+        <p class="lead">A link-in-bio storefront for creators and small businesses in Southeast Asia, on their own subdomain or custom domain.</p>
+        <ul>
+          <li>Three ways to sell from one page: QRIS or PayPal checkout, marketplace links with click tracking, or order by chat on WhatsApp, LINE, Zalo or Messenger.</li>
+          <li>Five languages, seven currencies; n8n sends receipts and products to buyers on WhatsApp.</li>
+        </ul>
+        <div class="loop"><h4>AI in the loop</h4><p>A Telegram support agent on Gemini 2.5 Flash, grounded in a knowledge base of plans and payments. It hands payouts and consulting requests to a human, and falls back to a rule-based FAQ if the model is down.</p></div>
+        <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>Next.js 14, Auth.js, Prisma, PostgreSQL, n8n, Python, Gemini, Docker</dd></dl>
       </div>
-      <p>There's no app to install: sign-up, trial and weekly or monthly plans all run inside WhatsApp.</p>
-    </div>
-  </article>
+    </article>
 
-  <article class="case" id="forwarding">
-    <div class="meta">
-      <h3>SistemForwarding</h3>
-      <div class="links"><a href="https://sistemforwarding.com">sistemforwarding.com</a></div>
-      <dl>
-        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
-        <dt>Stack</dt><dd>Next.js 16, React 19, Prisma, PostgreSQL 16, Docker, Nginx</dd>
-      </dl>
-    </div>
-    <div class="story">
-      <p>An ERP for freight forwarders and customs brokers in Indonesia that replaces spreadsheets with one flow, from job file to customer invoice.</p>
-      <ul>
-        <li>Each company works on its own subdomain; edge middleware and Nginx route the traffic, and every table is scoped by tenant.</li>
-        <li>Five roles, from super admin to finance, each with its own permissions.</li>
-        <li>Shipping documents (air waybills, bills of lading, delivery orders) are generated as PDFs from job data; reports export to Excel.</li>
-        <li>Invoices apply Indonesia's VAT rules for freight automatically. Subscriptions are billed and verified through QRIS.</li>
-      </ul>
-      <div class="loop off">
-        <h4>Why there's no AI here</h4>
-        <p>Tax calculations and customs documents must be exact every time. Here the engineering work is in the data model and tenant isolation.</p>
+    <article class="case flip" id="asistencuan">
+      <div class="visual"><div class="tilt" data-tilt="right">
+        <div class="chat" role="img" aria-label="Illustration of the daily message AsistenCuan sends on WhatsApp: product, hook, shots, voiceover, caption">
+          <div class="who">AsistenCuan on WhatsApp</div>
+          <div class="bubble"><b>Today's product</b>A trending item worth promoting, picked for affiliate sellers</div>
+          <div class="bubble ai-made"><b>Hook</b>The first line that stops the scroll</div>
+          <div class="bubble ai-made"><b>Shots</b>Hands and camera moves, no face needed</div>
+          <div class="bubble ai-made"><b>Voiceover</b>A script to read over the clip</div>
+          <div class="bubble ai-made"><b>Caption</b>Ready to post, hashtags included</div>
+          <div class="note">Illustration of the message flow, not real customer data</div>
+        </div>
+      </div></div>
+      <div class="text reveal">
+        <h3>AsistenCuan</h3>
+        <p class="domains"><a href="https://asistencuan.shop">asistencuan.shop</a></p>
+        <p class="lead">A WhatsApp assistant for people who sell as TikTok and Shopee affiliates but don't know what to post.</p>
+        <div class="loop"><h4>AI in the loop</h4><p>AI writes the daily content: product angles, a short-video script with hook, shot list and voiceover, and captions. Sellers get it as one ready-to-use message.</p></div>
+        <ul><li>No app to install: sign-up, trial and weekly or monthly plans all run inside WhatsApp.</li></ul>
+        <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>WhatsApp bot, generative AI, PostgreSQL, admin dashboard</dd></dl>
       </div>
-    </div>
-  </article>
+    </article>
+
+    <article class="case" id="forwarding">
+      <div class="visual"><div class="tilt" data-tilt="left">
+        <img class="floaty" src="assets/forwarding.webp" width="1006" height="628" loading="lazy" alt="SistemForwarding dashboard on desktop and mobile showing shipments, revenue and fleet performance">
+      </div></div>
+      <div class="text reveal">
+        <h3>SistemForwarding</h3>
+        <p class="domains"><a href="https://sistemforwarding.com">sistemforwarding.com</a></p>
+        <p class="lead">An ERP for freight forwarders and customs brokers in Indonesia: one flow from job file to customer invoice.</p>
+        <ul>
+          <li>Each company on its own subdomain; edge middleware and Nginx route traffic, every table scoped by tenant.</li>
+          <li>Five roles from super admin to finance; air waybills, bills of lading and delivery orders generated as PDFs.</li>
+          <li>Invoices apply Indonesia's freight VAT rules automatically; subscriptions billed through QRIS.</li>
+        </ul>
+        <div class="loop off"><h4>Why there's no AI here</h4><p>Tax and customs documents must be exact every time. The engineering is in the data model and tenant isolation.</p></div>
+        <dl class="facts"><dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd><dt>Stack</dt><dd>Next.js 16, React 19, Prisma, PostgreSQL 16, Docker, Nginx</dd></dl>
+      </div>
+    </article>
+  </div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Let's talk</h2>
-  <p>I'm looking for a fullstack or AI engineering role, remote or with relocation. I'm happy to walk through any of these systems, code included.</p>
-  <div class="ways">
-    <a href="mailto:nopecode96@gmail.com">nopecode96@gmail.com</a>
-    <a href="https://github.com/nopecode96">GitHub</a>
-    <a href="https://www.youtube.com/channel/UCLTIqfXvR_JRcMXz7K6lB8A">Build logs on YouTube</a>
+  <div class="wrap">
+    <h2 id="contact-title" class="reveal">Let's talk.</h2>
+    <p class="reveal">I'm looking for a fullstack or AI engineering role, remote or with relocation. Happy to walk through any of these systems, code included.</p>
+    <div class="ways reveal">
+      <a class="btn" href="mailto:nopecode96@gmail.com">Email me</a>
+      <a href="https://github.com/nopecode96">GitHub</a>
+      <a href="https://www.youtube.com/channel/UCLTIqfXvR_JRcMXz7K6lB8A">Build logs on YouTube</a>
+    </div>
+    <footer>Novy L. Built by hand, with AI checking my work.</footer>
   </div>
 </section>
 </main>
 
-<footer>Novy L. Built by hand, with AI checking my work.</footer>
-</div>
+<script>document.documentElement.classList.add('js');</script>
+<script type="module">
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Reveal on scroll, and start the chat sequence when it is seen */
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in', 'play'); io.unobserve(e.target); }
+}, { threshold: 0.2 });
+document.querySelectorAll('.reveal, .chat').forEach((el) => io.observe(el));
+
+/* Screenshots start tilted in 3D and straighten as they reach the middle of the screen */
+const tilts = [...document.querySelectorAll('.tilt')];
+const pointer = { x: 0, y: 0 };
+function updateTilts() {
+  const vh = innerHeight;
+  for (const el of tilts) {
+    const r = el.getBoundingClientRect();
+    const center = r.top + r.height / 2;
+    const p = Math.max(0, 1 - Math.min(1, Math.abs(center - vh * 0.5) / (vh * 0.75)));
+    const ease = 1 - Math.pow(1 - p, 3);
+    const side = el.dataset.tilt === 'right' ? -1 : 1;
+    const rx = (1 - ease) * 16 + pointer.y * -3;
+    const ry = side * (1 - ease) * 22 + pointer.x * 4;
+    el.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${(0.9 + ease * 0.1).toFixed(3)})`;
+    const stack = el.querySelector('.stack');
+    if (stack) {
+      const spread = 1 - ease;
+      stack.querySelector('.s1').style.transform = `translateZ(${-60 - spread * 80}px) translateX(${-spread * 30}px) rotate(-6deg)`;
+      stack.querySelector('.s3').style.transform = `translateZ(${-20 - spread * 60}px) translateX(${spread * 30}px) rotate(5deg)`;
+    }
+  }
+}
+if (!reduce) {
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { updateTilts(); ticking = false; }); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  addEventListener('pointermove', (e) => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = e.clientY / innerHeight - 0.5; onScroll(); }, { passive: true });
+  updateTilts();
+}
+
+/* Hero: the five systems as a live 3D map around one core.
+   Blue nodes have AI in the loop; data pulses travel along their links. */
+async function hero() {
+  const canvas = document.getElementById('scene');
+  let THREE, renderer;
+  try {
+    THREE = await import('./assets/three.module.min.js');
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch { canvas.remove(); return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 0.6, 9.5);
+
+  const AI = new THREE.Color('#8CA4FF'), CORE = new THREE.Color('#6F8A84'), INK = new THREE.Color('#E9EFED');
+  const world = new THREE.Group();
+  scene.add(world);
+
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 1),
+    new THREE.MeshBasicMaterial({ color: INK, wireframe: true, transparent: true, opacity: 0.35 }));
+  const coreIn = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 0),
+    new THREE.MeshBasicMaterial({ color: AI, transparent: true, opacity: 0.18 }));
+  world.add(core, coreIn);
+
+  const glowTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'); const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.3, 'rgba(255,255,255,0.45)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+  })();
+
+  // five systems on tilted orbits: AK-PJUTS, Locallytrip, Etalase, AsistenCuan, SistemForwarding
+  const systems = [
+    { ai: false, r: 3.0, tilt: 0.35, speed: 0.10, phase: 0.0 },
+    { ai: true,  r: 3.6, tilt: -0.5, speed: 0.08, phase: 1.3 },
+    { ai: true,  r: 2.6, tilt: 0.9,  speed: 0.12, phase: 2.6 },
+    { ai: true,  r: 4.1, tilt: -0.15, speed: 0.06, phase: 3.9 },
+    { ai: false, r: 3.3, tilt: -0.85, speed: 0.09, phase: 5.1 },
+  ];
+  for (const s of systems) {
+    const color = s.ai ? AI : CORE;
+    const orbit = new THREE.Group(); orbit.rotation.x = s.tilt; orbit.rotation.z = s.tilt * 0.4; world.add(orbit);
+    const ring = new THREE.BufferGeometry().setFromPoints(new THREE.EllipseCurve(0, 0, s.r, s.r).getPoints(128).map(p => new THREE.Vector3(p.x, 0, p.y)));
+    orbit.add(new THREE.LineLoop(ring, new THREE.LineBasicMaterial({ color, transparent: true, opacity: s.ai ? 0.22 : 0.12 })));
+    const node = new THREE.Mesh(new THREE.OctahedronGeometry(s.ai ? 0.2 : 0.17, 0), new THREE.MeshBasicMaterial({ color }));
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: s.ai ? 0.9 : 0.4, depthWrite: false }));
+    halo.scale.setScalar(s.ai ? 0.95 : 0.6);
+    node.add(halo); orbit.add(node);
+    const link = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity: s.ai ? 0.45 : 0.2 }));
+    orbit.add(link);
+    const pulses = [];
+    if (s.ai) for (let i = 0; i < 3; i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: AI, transparent: true, depthWrite: false }));
+      sp.scale.setScalar(0.28); orbit.add(sp); pulses.push({ sp, off: i / 3 });
+    }
+    Object.assign(s, { node, link, pulses });
+  }
+
+  const N = 900, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const r = 7 + Math.random() * 14, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pos.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph) * 0.6, r * Math.sin(ph) * Math.sin(th)], i * 3);
+  }
+  const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: '#9FB3AD', size: 0.035, transparent: true, opacity: 0.55 }));
+  scene.add(dust);
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    world.position.x = w > 860 ? 3.3 : 0.6; world.position.y = w > 860 ? 0 : 2.6;
+  }
+  addEventListener('resize', resize); resize();
+
+  let mx = 0, my = 0;
+  addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+  const tmp = new THREE.Vector3();
+  function frame(t) {
+    const time = t / 1000;
+    core.rotation.y = time * 0.15; core.rotation.x = time * 0.07;
+    coreIn.rotation.y = -time * 0.3; coreIn.scale.setScalar(1 + Math.sin(time * 2) * 0.06);
+    for (const s of systems) {
+      const a = s.phase + time * s.speed * 2;
+      s.node.position.set(Math.cos(a) * s.r, 0, Math.sin(a) * s.r);
+      s.node.rotation.y = time;
+      const arr = s.link.geometry.attributes.position.array;
+      arr[3] = s.node.position.x; arr[5] = s.node.position.z; s.link.geometry.attributes.position.needsUpdate = true;
+      for (const p of s.pulses) {
+        const k = (time * 0.45 + p.off) % 1;
+        p.sp.position.copy(tmp.copy(s.node.position).multiplyScalar(k));
+        p.sp.material.opacity = Math.sin(k * Math.PI) * 0.95;
+      }
+    }
+    dust.rotation.y = time * 0.01;
+    world.rotation.y += (mx * 0.5 - world.rotation.y) * 0.04;
+    world.rotation.x += (my * 0.25 + 0.12 - world.rotation.x) * 0.04;
+    renderer.render(scene, camera);
+  }
+
+  if (reduce) { frame(4000); return; }
+  let running = true;
+  new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(loop); }).observe(canvas);
+  function loop(t) { if (!running) return; frame(t); requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+}
+hero();
+</script>
 </body>
 </html>
