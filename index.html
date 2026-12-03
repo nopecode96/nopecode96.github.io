@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novy L · Fullstack engineer, 20+ years, building with AI</title>
+<meta name="description" content="Portfolio of Novy L (Nope Code): five production systems, from a national contractor platform to AI-assisted marketplaces. Open to remote and relocation roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F1F3EF;
+    --ink: #1B2320;
+    --muted: #5A6660;
+    --rule: #C8D0CA;
+    --ai: #2F48D1;
+    --ai-wash: #E2E7FB;
+    --sans: "Familjen Grotesk", system-ui, sans-serif;
+    --serif: "Newsreader", Georgia, serif;
+    --measure: 40rem;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { color: var(--ai); }
+  a:focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; border-radius: 2px; }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Masthead */
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 1.5rem 0; font-family: var(--sans); font-size: 1rem;
+  }
+  .top nav a { margin-left: 1.25rem; text-decoration: none; color: var(--muted); }
+  .top nav a:hover { color: var(--ai); }
+  .brand { font-weight: 700; text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--rule); }
+  .hero h1 {
+    font-family: var(--sans); font-weight: 600;
+    font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.04;
+    letter-spacing: -0.02em; margin: 0; max-width: 19ch; text-wrap: balance;
+  }
+  .hero .lede { max-width: var(--measure); margin: 1.75rem 0 0; color: var(--ink); }
+  .hero .avail {
+    font-family: var(--sans); font-size: 1rem; color: var(--muted);
+    margin: 1.5rem 0 0; max-width: var(--measure);
+  }
+
+  /* The production board: the five live systems */
+  .board { margin: 3rem 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .board li {
+    display: grid; grid-template-columns: 15rem 1fr auto; gap: 1rem;
+    align-items: baseline; padding: 0.85rem 0; border-bottom: 1px solid var(--rule);
+    font-family: var(--sans); font-size: 1.0625rem;
+  }
+  .board a.domain { font-weight: 600; text-decoration: none; }
+  .board a.domain:hover { text-decoration: underline; }
+  .board .what { color: var(--muted); }
+  .board .ai-flag { color: var(--ai); font-weight: 600; white-space: nowrap; }
+  .board .ai-flag.none { color: var(--muted); font-weight: 400; }
+
+  /* Section heads */
+  section { padding: 4rem 0 1rem; }
+  h2 {
+    font-family: var(--sans); font-weight: 600; font-size: 2rem;
+    letter-spacing: -0.01em; line-height: 1.15; margin: 0 0 1.25rem;
+  }
+  .intro { max-width: var(--measure); margin: 0 0 2.5rem; }
+
+  /* Principles */
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; max-width: 56rem; }
+  .principles h3 { font-family: var(--sans); font-size: 1.1875rem; font-weight: 600; margin: 0 0 0.35rem; }
+  .principles p { margin: 0; color: var(--ink); }
+  .principles .seen { display: block; margin-top: 0.4rem; font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); }
+
+  /* Case studies */
+  .case {
+    display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem;
+    padding: 3rem 0; border-top: 1px solid var(--rule);
+  }
+  .case:first-of-type { border-top: 2px solid var(--ink); }
+  .meta { font-family: var(--sans); font-size: 1rem; }
+  .meta h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin: 0 0 0.5rem; }
+  .meta .links a { display: block; color: var(--muted); }
+  .meta .links a:hover { color: var(--ai); }
+  .meta dl { margin: 1.5rem 0 0; }
+  .meta dt { color: var(--muted); font-size: 0.9375rem; }
+  .meta dd { margin: 0 0 0.85rem; }
+  .story { max-width: var(--measure); }
+  .story > p:first-child { margin-top: 0; font-size: 1.3125rem; line-height: 1.45; }
+  .story ul { padding-left: 1.2rem; margin: 0.5rem 0 1rem; }
+  .story li { margin-bottom: 0.4rem; }
+  .story h4 { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; margin: 1.75rem 0 0.25rem; }
+
+  /* The one bold device: AI-in-the-loop passages */
+  .loop {
+    position: relative; margin: 1.75rem 0; padding: 1.1rem 1.25rem 1.1rem 1.5rem;
+    background: var(--ai-wash); border-left: 4px solid var(--ai);
+  }
+  .loop h4 { margin-top: 0; color: var(--ai); }
+  .loop p:last-child, .loop ul:last-child { margin-bottom: 0; }
+  .loop.off { background: transparent; border-left-color: var(--rule); }
+  .loop.off h4 { color: var(--muted); }
+
+  /* AK-PJUTS routing sketch */
+  .routes { margin: 1.25rem 0 0.5rem; font-family: var(--sans); font-size: 0.9375rem; }
+  .routes .core { border: 1.5px solid var(--ink); padding: 0.6rem 0.9rem; display: inline-block; font-weight: 600; }
+  .routes .fan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.1rem; position: relative; }
+  .routes .fan::before { content: ""; position: absolute; left: 0; right: 0; top: -0.55rem; border-top: 1px solid var(--muted); }
+  .routes .fan div { border: 1px solid var(--rule); background: #fff; padding: 0.5rem 0.6rem; position: relative; }
+  .routes .fan div::before { content: ""; position: absolute; left: 50%; top: -0.6rem; height: 0.6rem; border-left: 1px solid var(--muted); }
+  .routes .fan b { display: block; font-weight: 600; }
+  .routes .fan span { color: var(--muted); }
+
+  /* Contact */
+  .contact { padding: 4rem 0 5rem; border-top: 2px solid var(--ink); margin-top: 3rem; }
+  .contact p { max-width: var(--measure); }
+  .contact .ways { font-family: var(--sans); font-size: 1.125rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 1.5rem; }
+  footer { font-family: var(--sans); font-size: 0.9375rem; color: var(--muted); padding: 0 0 3rem; }
+
+  @media (max-width: 52rem) {
+    .board li { grid-template-columns: 1fr auto; }
+    .board .what { grid-column: 1 / -1; grid-row: 2; }
+    .case { grid-template-columns: 1fr; gap: 1.5rem; }
+    .principles { grid-template-columns: 1fr; }
+    .routes .fan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .routes .fan::before, .routes .fan div::before { display: none; }
+    .top nav a:not(:last-child) { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .board li { animation: rise 0.5s ease-out both; }
+    .board li:nth-child(2) { animation-delay: 0.06s; }
+    .board li:nth-child(3) { animation-delay: 0.12s; }
+    .board li:nth-child(4) { animation-delay: 0.18s; }
+    .board li:nth-child(5) { animation-delay: 0.24s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="#">Nope Code</a>
+  <nav aria-label="Main">
+    <a href="#ai">How I use AI</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title">Twenty years of shipping software. Now with AI in the loop.</h1>
+  <p class="lede">I'm Novy L, a fullstack engineer. I design, build and run whole products on my own, from database to deployment. Below are five systems I built that are live in production. Where AI is part of them, I show exactly where it sits and what happens when it fails.</p>
+  <p class="avail">Based in Indonesia. Open to fully remote roles (worldwide or APAC) and to relocation to Australia, the US or Europe.</p>
+
+  <ul class="board" aria-label="Systems in production">
+    <li><a class="domain" href="#akpjuts">akpjuts.id</a><span class="what">National contractor platform, four surfaces in one codebase</span><span class="ai-flag none">No AI by design</span></li>
+    <li><a class="domain" href="#locallytrip">locallytrip.com</a><span class="what">Travel marketplace and community</span><span class="ai-flag">AI builder + translation</span></li>
+    <li><a class="domain" href="#etalase">etalase.online</a><span class="what">Link-in-bio storefront for creators and small shops</span><span class="ai-flag">AI support agent</span></li>
+    <li><a class="domain" href="#asistencuan">asistencuan.shop</a><span class="what">WhatsApp assistant for affiliate sellers</span><span class="ai-flag">AI content engine</span></li>
+    <li><a class="domain" href="#forwarding">sistemforwarding.com</a><span class="what">Multi-tenant ERP for freight forwarders</span><span class="ai-flag none">No AI by design</span></li>
+  </ul>
+</section>
+
+<section id="ai" aria-labelledby="ai-title">
+  <h2 id="ai-title">How I use AI</h2>
+  <p class="intro">AI writes a lot of my code now, and it runs inside some of my products. Two decades of fixing production incidents shape where I let it in. These rules come from the systems below, not from a slide deck.</p>
+  <div class="principles">
+    <div>
+      <h3>Every model call has a way down</h3>
+      <p>If the model is slow, rate-limited or gone, the feature degrades to something simpler instead of breaking.</p>
+      <span class="seen">In Locallytrip's translator and Etalase's support agent</span>
+    </div>
+    <div>
+      <h3>Output must fit the schema</h3>
+      <p>Generated content goes into a structure the app already validates, so the rest of the system never trusts free text.</p>
+      <span class="seen">In Locallytrip's experience builder</span>
+    </div>
+    <div>
+      <h3>People take the hard cases</h3>
+      <p>An assistant should know when to hand off. Money, payouts and anything legal go to a human.</p>
+      <span class="seen">In Etalase's escalation rules</span>
+    </div>
+    <div>
+      <h3>Money and signatures stay deterministic</h3>
+      <p>Payment releases and signed documents need logic an auditor can replay. That's ordinary code, tested end to end.</p>
+      <span class="seen">In AK-PJUTS and SistemForwarding</span>
+    </div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-title">
+  <h2 id="work-title">Work</h2>
+
+  <article class="case" id="akpjuts">
+    <div class="meta">
+      <h3>AK-PJUTS</h3>
+      <div class="links">
+        <a href="https://akpjuts.id">akpjuts.id</a>
+        <a href="https://app.akpjuts.id">app.akpjuts.id</a>
+        <a href="https://admin.akpjuts.id">admin.akpjuts.id</a>
+        <a href="https://dpd.akpjuts.id">dpd.akpjuts.id</a>
+      </div>
+      <dl>
+        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
+        <dt>Stack</dt><dd>Next.js 14, TypeScript, Prisma, PostgreSQL, Flutter, Docker, Nginx</dd>
+      </dl>
+    </div>
+    <div class="story">
+      <p>An Indonesian association of solar street-lighting contractors needed one system to register contractors, sign contracts, track field work across 38 provinces and release funds only when work was proven.</p>
+      <h4>One codebase, four front doors</h4>
+      <p>Middleware routes each domain to its own surface, so contractors, staff, regional boards and the public share one data model without seeing each other's screens.</p>
+      <div class="routes" aria-hidden="true">
+        <div class="core">Next.js monorepo + PostgreSQL</div>
+        <div class="fan">
+          <div><b>akpjuts.id</b><span>Public portal, document check</span></div>
+          <div><b>app.</b><span>Contractor PWA</span></div>
+          <div><b>admin.</b><span>Association &amp; treasury</span></div>
+          <div><b>dpd.</b><span>Regional boards</span></div>
+        </div>
+      </div>
+      <h4>What makes it trustworthy</h4>
+      <ul>
+        <li>Contracts and membership cards are signed with HMAC SHA-256; every official PDF carries a QR code anyone can verify without logging in.</li>
+        <li>Field crews log each pole with GPS coordinates and timestamp watermarks, from foundation to working lamp, through a Flutter app.</li>
+        <li>Payments are released in stages only after physical progress is verified; a one-click bundle compiles the six documents an audit needs.</li>
+        <li>Regional data covers 83,821 villages, with indexed autocomplete. End-to-end tests cover the full lifecycle and data isolation between roles.</li>
+      </ul>
+      <div class="loop off">
+        <h4>Why there's no AI here</h4>
+        <p>Every rupiah and every signature in this system has to be explainable to an auditor. Deterministic rules and end-to-end tests do that job better than a model would.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case" id="locallytrip">
+    <div class="meta">
+      <h3>Locallytrip</h3>
+      <div class="links"><a href="https://locallytrip.com">locallytrip.com</a></div>
+      <dl>
+        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
+        <dt>Stack</dt><dd>Next.js 16, React 19, Prisma, PostgreSQL, Gemini, Docker</dd>
+      </dl>
+    </div>
+    <div class="story">
+      <p>A marketplace and community that connects travellers with local hosts in Indonesia, with reviews, forums, meetups and a points economy that rewards contribution.</p>
+      <div class="loop">
+        <h4>AI in the loop</h4>
+        <ul>
+          <li><strong>Experience builder.</strong> A host types a few lines; Gemini drafts the itinerary, inclusions, preparation notes and description as structured JSON that matches the catalog schema.</li>
+          <li><strong>Two-way translation.</strong> Stories, forum threads and reviews switch between Indonesian and English while keeping headings, links and lists intact.</li>
+          <li><strong>A way down.</strong> Translation tries several Gemini models, then a translation API, then a simple fallback, and finally shows the original. Every AI call is logged against a quota tracker.</li>
+        </ul>
+      </div>
+      <h4>Also inside</h4>
+      <ul>
+        <li>Two point systems: XP for reputation and LTP for rewards that can be redeemed for discounts.</li>
+        <li>Host onboarding, bookings, and a rich-text editor for travel stories.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="case" id="etalase">
+    <div class="meta">
+      <h3>etalase.online</h3>
+      <div class="links"><a href="https://etalase.online">etalase.online</a></div>
+      <dl>
+        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
+        <dt>Stack</dt><dd>Next.js 14, Auth.js, Prisma, PostgreSQL, n8n, Python, Gemini, Docker</dd>
+      </dl>
+    </div>
+    <div class="story">
+      <p>A link-in-bio storefront for creators and small businesses in Southeast Asia. Each seller gets a catalog page at their own subdomain or custom domain.</p>
+      <h4>Three ways to sell from one page</h4>
+      <ul>
+        <li>Direct checkout with QRIS or PayPal.</li>
+        <li>Links out to TikTok Shop, Shopee, Lazada or Tokopedia, with click tracking.</li>
+        <li>Order by chat on WhatsApp, LINE, Zalo or Messenger, with a pre-filled message and no commission.</li>
+      </ul>
+      <p>The interface ships in five languages and seven currencies. After payment, an n8n workflow sends the receipt and product link to the buyer on WhatsApp.</p>
+      <div class="loop">
+        <h4>AI in the loop</h4>
+        <p>Support runs through an AI agent on Telegram, built on Gemini 2.5 Flash and grounded in a knowledge base of plans, prices and payment options. It detects payout problems, consulting requests and asks for a human, and hands those to the team. When the model is unavailable, a rule-based FAQ answers instead.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case" id="asistencuan">
+    <div class="meta">
+      <h3>AsistenCuan</h3>
+      <div class="links"><a href="https://asistencuan.shop">asistencuan.shop</a></div>
+      <dl>
+        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
+        <dt>Stack</dt><dd>WhatsApp bot, generative AI, PostgreSQL, admin dashboard</dd>
+      </dl>
+    </div>
+    <div class="story">
+      <p>A WhatsApp assistant for people who sell as TikTok and Shopee affiliates but don't know what to post.</p>
+      <ul>
+        <li>Each day it sends trending products worth promoting.</li>
+        <li>For each product, a short-video plan: the hook, the shots, and a voiceover, so sellers never need to show their face.</li>
+        <li>Ready-to-post captions and hashtags for TikTok, Shopee and Facebook.</li>
+      </ul>
+      <div class="loop">
+        <h4>AI in the loop</h4>
+        <p>AI writes the daily content: it picks product angles, drafts each short-video script with its hook, shot list and voiceover, and writes the captions. Sellers receive it as a ready-to-use message in WhatsApp.</p>
+      </div>
+      <p>There's no app to install: sign-up, trial and weekly or monthly plans all run inside WhatsApp.</p>
+    </div>
+  </article>
+
+  <article class="case" id="forwarding">
+    <div class="meta">
+      <h3>SistemForwarding</h3>
+      <div class="links"><a href="https://sistemforwarding.com">sistemforwarding.com</a></div>
+      <dl>
+        <dt>Role</dt><dd>Solo build: product, architecture, code, deployment</dd>
+        <dt>Stack</dt><dd>Next.js 16, React 19, Prisma, PostgreSQL 16, Docker, Nginx</dd>
+      </dl>
+    </div>
+    <div class="story">
+      <p>An ERP for freight forwarders and customs brokers in Indonesia that replaces spreadsheets with one flow, from job file to customer invoice.</p>
+      <ul>
+        <li>Each company works on its own subdomain; edge middleware and Nginx route the traffic, and every table is scoped by tenant.</li>
+        <li>Five roles, from super admin to finance, each with its own permissions.</li>
+        <li>Shipping documents (air waybills, bills of lading, delivery orders) are generated as PDFs from job data; reports export to Excel.</li>
+        <li>Invoices apply Indonesia's VAT rules for freight automatically. Subscriptions are billed and verified through QRIS.</li>
+      </ul>
+      <div class="loop off">
+        <h4>Why there's no AI here</h4>
+        <p>Tax calculations and customs documents must be exact every time. Here the engineering work is in the data model and tenant isolation.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Let's talk</h2>
+  <p>I'm looking for a fullstack or AI engineering role, remote or with relocation. I'm happy to walk through any of these systems, code included.</p>
+  <div class="ways">
+    <a href="mailto:nopecode96@gmail.com">nopecode96@gmail.com</a>
+    <a href="https://github.com/nopecode96">GitHub</a>
+    <a href="https://www.youtube.com/channel/UCLTIqfXvR_JRcMXz7K6lB8A">Build logs on YouTube</a>
+  </div>
+</section>
+</main>
+
+<footer>Novy L. Built by hand, with AI checking my work.</footer>
+</div>
+</body>
+</html>
