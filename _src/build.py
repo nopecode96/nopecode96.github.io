@@ -27,7 +27,7 @@ def jsonld(c):
          "inLanguage": c["lang"], "isPartOf": {"@id": C.SITE + "/#website"}, "mainEntity": {"@id": person_id},
          "dateModified": C.UPDATED},
         {"@type": "Person", "@id": person_id, "name": "Novy L", "alternateName": "Nope Code",
-         "jobTitle": "Fullstack Engineer", "description": c["desc"], "url": C.SITE + "/",
+         "jobTitle": "Fullstack Engineer", "homeLocation": {"@type": "Place", "name": "Bandung, Indonesia"}, "description": c["desc"], "url": C.SITE + "/",
          "image": C.SITE + "/assets/og.png",
          "address": {"@type": "PostalAddress", "addressCountry": "ID"},
          "knowsLanguage": ["en", "id"], "knowsAbout": knows + ["Fullstack development", "AI engineering", "Multi-tenant SaaS"],
@@ -80,6 +80,7 @@ lines = [
 for p in C.PROJECTS:
     lines.append(f"- [{p['name']}]({p['url']}): {e['cases'][p['id']]['lead']} Stack: {p['stack']}. "
                  + ("Uses AI in production." if p["ai"] else "No AI by design."))
+lines += ["", "## Experience"] + [f"- {y}: {r}, {o}. {n}." for y, r, o, n in e["timeline"]]
 lines += ["", "## How Novy uses AI"] + [f"- {h}: {t}" for h, t, _ in e["principles"]]
 lines += ["", "## Stack"] + [f"- {e['stack_groups'][k]}: {', '.join(v)}" for k, v in C.STACK.items()]
 lines += ["", "## FAQ"] + [f"- Q: {q}\n  A: {a}" for q, a in e["faq"]]

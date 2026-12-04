@@ -89,6 +89,12 @@
         {%- endfor %}
       </ul>
     </div>
+    <h3 class="tl-h reveal">{{ c.timeline_h }}</h3>
+    <ol class="timeline reveal">
+      {%- for yrs, role, org, note in c.timeline %}
+      <li><span class="yrs">{{ yrs }}</span><div><b>{{ role }}</b> · <span class="org">{{ org }}</span><p>{{ note }}</p></div></li>
+      {%- endfor %}
+    </ol>
   </div>
 </section>
 
@@ -105,7 +111,7 @@
 </section>
 
 {% macro facts(p) -%}
-<dl class="facts"><dt>{{ c.role }}</dt><dd>{{ c.role_v }}</dd><dt>{{ c.stack_l }}</dt><dd>{{ p.stack }}</dd></dl>
+<dl class="facts"><dt>{{ c.role }}</dt><dd>{{ c.role_client if p.id == 'akpjuts' else c.role_v }}</dd><dt>{{ c.stack_l }}</dt><dd>{{ p.stack }}</dd></dl>
 {%- endmacro %}
 {% macro flow(id) -%}
 {%- set f = c.cases[id].flow -%}

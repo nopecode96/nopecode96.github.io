@@ -1,6 +1,6 @@
 # Novy L (Nope Code)
 
-> Novy L is a fullstack engineer from Indonesia with 20+ years of experience. Five production systems built solo, three with AI in the loop. Open to remote and relocation roles.
+> Novy L is a fullstack engineer and former head of tech from Indonesia with 20+ years of experience. Five production systems built solo, three with AI in the loop. Open to roles and collaborations.
 
 Fullstack engineer based in Indonesia, 20+ years building software. Works in English and Bahasa Indonesia.
 Contact: use the contact button at https://nopecode96.github.io/#contact. Open to fully remote roles (worldwide or APAC) and relocation to Australia, the US or Europe.
@@ -11,10 +11,19 @@ Contact: use the contact button at https://nopecode96.github.io/#contact. Open t
 
 ## Systems in production (each built solo)
 - [AK-PJUTS](https://akpjuts.id): One system for an association of solar street-lighting contractors: registration, signed contracts, field tracking across 38 provinces, and funds released only when work is proven. Stack: Next.js 14, TypeScript, Prisma, PostgreSQL, Flutter, Docker, Nginx. No AI by design.
-- [Locallytrip](https://locallytrip.com): A marketplace and community that connects travellers with local hosts in Indonesia, with forums, meetups and a points economy that rewards contribution. Stack: Next.js 16, React 19, Prisma, PostgreSQL, Gemini, Docker. Uses AI in production.
-- [etalase.online](https://etalase.online): A link-in-bio storefront for creators and small businesses in Southeast Asia, on their own subdomain or custom domain. Stack: Next.js 14, Auth.js, Prisma, PostgreSQL, n8n, Python, Gemini, Docker. Uses AI in production.
-- [AsistenCuan](https://asistencuan.shop): A WhatsApp assistant for people who sell as TikTok and Shopee affiliates but don't know what to post. Stack: WhatsApp bot, generative AI, PostgreSQL, admin dashboard. Uses AI in production.
-- [SistemForwarding](https://sistemforwarding.com): An ERP for freight forwarders and customs brokers in Indonesia: one flow from job file to customer invoice. Stack: Next.js 16, React 19, Prisma, PostgreSQL 16, Docker, Nginx. No AI by design.
+- [Locallytrip](https://locallytrip.com): A marketplace and community that connects travellers with local hosts in Indonesia, with forums, meetups and a points economy that rewards contribution. Built in 8 weeks; Lighthouse 98+, geo search under 100 ms, 500–1,000 organic visitors a month. Stack: Next.js 16, React 19, Prisma, PostgreSQL, Gemini, Docker. Uses AI in production.
+- [etalase.online](https://etalase.online): A link-in-bio storefront for creators and small businesses in Southeast Asia, on their own subdomain or custom domain. Concept to production in one week. Stack: Next.js 14, Auth.js, Prisma, PostgreSQL, n8n, Python, Gemini, Docker. Uses AI in production.
+- [AsistenCuan](https://asistencuan.shop): A WhatsApp assistant for people who sell as TikTok and Shopee affiliates but don't know what to post. 54 paying subscribers in its first month. Stack: WhatsApp bot, generative AI, PostgreSQL, admin dashboard. Uses AI in production.
+- [SistemForwarding](https://sistemforwarding.com): An ERP for freight forwarders and customs brokers in Indonesia: one flow from job file to customer invoice. Shipped in 3 weeks; its 10 broker clients grew their invoice volume 7–15x. Stack: Next.js 16, React 19, Prisma, PostgreSQL 16, Docker, Nginx. No AI by design.
+
+## Experience
+- 2026: Founding Engineer & Principal Consultant, PT Rafa Kreasindo Teknologi. Five systems shipped solo in six months.
+- 2024 – 2026: IT Specialist & Team Lead, Velhive · Singapore, remote. Led 25 developers; built SEO, AEO and GEO plugins.
+- 2021 – 2024: Head of Product & Tech, MyRobin.ID. HR-tech platform acquired by BetterPlace; led 20+ people.
+- 2018 – 2021: Head of Tech, US DOJ ICITAP Indonesia. Crime-reporting system for the national police's women and children protection units.
+- 2016 – 2018: Founder & CEO, FindTukang. Home-services marketplace, 20–30% monthly user growth for a year.
+- 2013 – 2015: Senior Software Engineer, Dokter.ID. Interactive body-map symptom checker.
+- 2003 – 2013: Developer, then Full-Stack Web Developer, Intercity Kerlipan, The Ideafield Indonesia. Where it started.
 
 ## How Novy uses AI
 - Every model call has a way down: If the model is slow, rate-limited or gone, the feature falls back to something simpler instead of breaking.
@@ -37,8 +46,8 @@ Contact: use the contact button at https://nopecode96.github.io/#contact. Open t
   A: Mostly TypeScript with Next.js and React on the front end, Node.js, Prisma and PostgreSQL on the back end, Flutter for mobile, Docker and Nginx on Ubuntu servers, and the Gemini API, n8n and messaging bots for AI and automation.
 - Q: How does Novy L use AI in production?
   A: Only where a fallback exists. Every model call can degrade to a simpler path, generated output must fit a validated schema, payouts and legal questions go to a human, and money and signed documents stay in deterministic, tested code.
-- Q: Is Novy L available for remote work or relocation?
-  A: Yes. Novy is open to fully remote roles worldwide or in APAC, and to relocation to Australia, the United States or Europe. The quickest way to get in touch is the contact button on this page.
+- Q: Is Novy L available for work or collaboration?
+  A: Yes. Novy is open to full-time roles, fully remote worldwide or in APAC or with relocation to Australia, the United States or Europe, as well as to product builds and partnerships. The quickest way to get in touch is the contact button on this page.
 - Q: Can I see the code?
   A: Most repositories are private. Novy is happy to walk through the code of any system on this page during a call.
 
