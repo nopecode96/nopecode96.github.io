@@ -1,0 +1,49 @@
+# Novy L (Nope Code)
+
+> Novy L is a fullstack engineer from Indonesia with 20+ years of experience. Five production systems built solo, three with AI in the loop. Open to remote and relocation roles.
+
+Fullstack engineer based in Indonesia, 20+ years building software. Works in English and Bahasa Indonesia.
+Contact: nopecode96@gmail.com. Open to fully remote roles (worldwide or APAC) and relocation to Australia, the US or Europe.
+
+## Pages
+- [Portfolio (English)](https://nopecode96.github.io/)
+- [Portfolio (Bahasa Indonesia)](https://nopecode96.github.io/id/)
+
+## Systems in production (each built solo)
+- [AK-PJUTS](https://akpjuts.id): One system for an association of solar street-lighting contractors: registration, signed contracts, field tracking across 38 provinces, and funds released only when work is proven. Stack: Next.js 14, TypeScript, Prisma, PostgreSQL, Flutter, Docker, Nginx. No AI by design.
+- [Locallytrip](https://locallytrip.com): A marketplace and community that connects travellers with local hosts in Indonesia, with forums, meetups and a points economy that rewards contribution. Stack: Next.js 16, React 19, Prisma, PostgreSQL, Gemini, Docker. Uses AI in production.
+- [etalase.online](https://etalase.online): A link-in-bio storefront for creators and small businesses in Southeast Asia, on their own subdomain or custom domain. Stack: Next.js 14, Auth.js, Prisma, PostgreSQL, n8n, Python, Gemini, Docker. Uses AI in production.
+- [AsistenCuan](https://asistencuan.shop): A WhatsApp assistant for people who sell as TikTok and Shopee affiliates but don't know what to post. Stack: WhatsApp bot, generative AI, PostgreSQL, admin dashboard. Uses AI in production.
+- [SistemForwarding](https://sistemforwarding.com): An ERP for freight forwarders and customs brokers in Indonesia: one flow from job file to customer invoice. Stack: Next.js 16, React 19, Prisma, PostgreSQL 16, Docker, Nginx. No AI by design.
+
+## How Novy uses AI
+- Every model call has a way down: If the model is slow, rate-limited or gone, the feature falls back to something simpler instead of breaking.
+- Output must fit the schema: Generated content lands in a structure the app already validates, so the rest of the system never trusts free text.
+- People take the hard cases: An assistant should know when to hand off. Money, payouts and anything legal go to a human.
+- Money and signatures stay deterministic: Payment releases and signed documents need logic an auditor can replay. That's ordinary code, tested end to end.
+
+## Stack
+- Languages: TypeScript, JavaScript, Python, Dart, SQL
+- Frontend & mobile: Next.js (App Router), React, Tailwind CSS, Flutter, PWA, Framer Motion, Tiptap, three.js
+- Backend & data: Node.js, Next.js route handlers, Express, Prisma, Sequelize, PostgreSQL, Zod, Auth.js
+- AI & automation: Gemini API, Structured JSON output, Model fallback chains, Quota tracking, n8n, Telegram bots, WhatsApp bots
+- Infrastructure & testing: Docker, Docker Compose, Nginx, Ubuntu VPS, GitHub Actions, Playwright E2E
+- Payments, integrations & documents: QRIS, PayPal, Mailjet, Google Maps, Firebase Cloud Messaging, pdf-lib, React-PDF, ExcelJS
+
+## FAQ
+- Q: Who is Novy L?
+  A: Novy L is a fullstack engineer based in Indonesia with more than 20 years of experience building software. Novy designs, builds and runs complete products alone, with five systems live in production, three of them with AI in the loop.
+- Q: What tech stack does Novy L use?
+  A: Mostly TypeScript with Next.js and React on the front end, Node.js, Prisma and PostgreSQL on the back end, Flutter for mobile, Docker and Nginx on Ubuntu servers, and the Gemini API, n8n and messaging bots for AI and automation.
+- Q: How does Novy L use AI in production?
+  A: Only where a fallback exists. Every model call can degrade to a simpler path, generated output must fit a validated schema, payouts and legal questions go to a human, and money and signed documents stay in deterministic, tested code.
+- Q: Is Novy L available for remote work or relocation?
+  A: Yes. Novy is open to fully remote roles worldwide or in APAC, and to relocation to Australia, the United States or Europe. The fastest way to get in touch is nopecode96@gmail.com.
+- Q: Can I see the code?
+  A: Most repositories are private. Novy is happy to walk through the code of any system on this page during a call.
+
+## Links
+- GitHub: https://github.com/nopecode96
+- YouTube: https://www.youtube.com/channel/UCLTIqfXvR_JRcMXz7K6lB8A
+
+Last updated: 2026-12-04

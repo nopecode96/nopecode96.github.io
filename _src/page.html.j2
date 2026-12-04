@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="{{ c.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ c.title }}</title>
+<meta name="description" content="{{ c.desc }}">
+<meta name="author" content="Novy L">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0D171B">
+<link rel="canonical" href="{{ site }}{{ c.path }}">
+<link rel="alternate" hreflang="en" href="{{ site }}/">
+<link rel="alternate" hreflang="id" href="{{ site }}/id/">
+<link rel="alternate" hreflang="x-default" href="{{ site }}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Nope Code">
+<meta property="og:locale" content="{{ c.locale }}">
+<meta property="og:locale:alternate" content="{{ other.locale }}">
+<meta property="og:url" content="{{ site }}{{ c.path }}">
+<meta property="og:title" content="{{ c.og_title }}">
+<meta property="og:description" content="{{ c.desc }}">
+<meta property="og:image" content="{{ site }}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ c.og_title }}">
+<meta property="profile:first_name" content="Novy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ c.og_title }}">
+<meta name="twitter:description" content="{{ c.desc }}">
+<meta name="twitter:image" content="{{ site }}/assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{{ jsonld }}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ c.path }}">Nope Code</a>
+    <nav aria-label="Main">
+      <a href="#ai">{{ c.nav.ai }}</a>
+      <a href="#work">{{ c.nav.work }}</a>
+      <a href="#stack">{{ c.nav.stack }}</a>
+      <a href="#contact">{{ c.nav.contact }}</a>
+      <span class="lang"><a href="/" hreflang="en" lang="en" aria-current="{{ 'true' if c.lang == 'en' else 'false' }}">EN</a><a href="/id/" hreflang="id" lang="id" aria-current="{{ 'true' if c.lang == 'id' else 'false' }}">ID</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 id="hero-title">{{ c.h1 }}</h1>
+    <p class="lede">{{ c.lede }}</p>
+    <p class="avail">{{ c.avail }}</p>
+    <div class="actions">
+      <a class="btn" href="#work">{{ c.cta }}</a>
+      <a href="mailto:{{ email }}">{{ email }}</a>
+    </div>
+    <div class="legend" aria-hidden="true"><span class="k-ai">{{ c.legend_ai }}</span><span class="k-core">{{ c.legend_core }}</span></div>
+  </div>
+</section>
+
+<div class="wrap board-wrap">
+  <ul class="board reveal" aria-label="{{ c.board_label }}">
+  {%- for p in projects %}
+    <li><a href="#{{ p.id }}">{{ p.url.split('//')[1] }}</a><span class="what">{{ c.board[p.id][0] }}</span><span class="flag{{ ' ai' if p.ai }}">{{ c.board[p.id][1] }}</span></li>
+  {%- endfor %}
+  </ul>
+</div>
+
+<section class="block" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 id="about-title" class="reveal">{{ c.about_h }}</h2>
+    <div class="about reveal">
+      <div>
+        {%- for para in c.about %}
+        <p{{ ' class="first"' if loop.first }}>{{ para }}</p>
+        {%- endfor %}
+      </div>
+      <ul class="proof">
+        {%- for n, label in c.proof %}
+        <li><b>{{ n }}</b><span>{{ label }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="ai" aria-labelledby="ai-title">
+  <div class="wrap">
+    <h2 id="ai-title" class="reveal">{{ c.ai_h }}</h2>
+    <p class="intro reveal">{{ c.ai_intro }}</p>
+    <div class="principles reveal">
+      {%- for h, p, seen in c.principles %}
+      <div><h3>{{ h }}</h3><p>{{ p }}</p><span class="seen">{{ seen }}</span></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% macro facts(p) -%}
+<dl class="facts"><dt>{{ c.role }}</dt><dd>{{ c.role_v }}</dd><dt>{{ c.stack_l }}</dt><dd>{{ p.stack }}</dd></dl>
+{%- endmacro %}
+{% macro flow(id) -%}
+{%- set f = c.cases[id].flow -%}
+    <div class="flow" data-flow="{{ id }}">
+      <div class="flow-head"><div><h4>{{ f[0] }}</h4><p>{{ f[1] }}</p></div>
+      {%- if f[2] %}<div class="scen" role="group" aria-label="Scenario">{% for b in f[2] %}<button type="button" data-i="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ b }}</button>{% endfor %}</div>{% endif %}</div>
+      <div class="flow-canvas"></div>
+      <p class="say" aria-live="polite"></p>
+    </div>
+{%- endmacro %}
+{% macro bullets(list) -%}<ul>{% for b in list %}<li>{{ b }}</li>{% endfor %}</ul>{%- endmacro %}
+
+<section class="block" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 id="work-title" class="reveal">{{ c.work_h }}</h2>
+    {%- set P = projects_by_id %}
+
+    {%- set k = c.cases.akpjuts %}
+    <article class="case" id="akpjuts">
+      <div class="visual"><div class="tilt" data-tilt="left">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>admin.akpjuts.id</span></div>
+          <img src="/assets/akpjuts.webp" width="1600" height="900" loading="lazy" alt="{{ k.alt }}"></div>
+      </div></div>
+      <div class="text reveal">
+        <h3>AK-PJUTS</h3>
+        <p class="domains"><a href="https://akpjuts.id">akpjuts.id</a><a href="https://app.akpjuts.id">app.</a><a href="https://admin.akpjuts.id">admin.</a><a href="https://dpd.akpjuts.id">dpd.</a></p>
+        <p class="lead">{{ k.lead }}</p>
+        {{ bullets(k.bullets) }}
+        <div class="loop off"><h4>{{ c.no_ai }}</h4><p>{{ k.loop }}</p></div>
+        {{ facts(P.akpjuts) }}
+      </div>
+    </article>
+    {{ flow('akpjuts') }}
+
+    {%- set k = c.cases.locallytrip %}
+    <article class="case flip" id="locallytrip">
+      <div class="visual"><div class="tilt" data-tilt="right">
+        <div class="stack">
+          <img class="s1" src="/assets/lt-forums.webp" width="532" height="348" loading="lazy" alt="{{ k.alts[0] }}">
+          <img class="s2" src="/assets/lt-experiences.webp" width="600" height="600" loading="lazy" alt="{{ k.alts[1] }}">
+          <img class="s3" src="/assets/lt-meetups.webp" width="600" height="504" loading="lazy" alt="{{ k.alts[2] }}">
+        </div>
+      </div></div>
+      <div class="text reveal">
+        <h3>Locallytrip</h3>
+        <p class="domains"><a href="https://locallytrip.com">locallytrip.com</a></p>
+        <p class="lead">{{ k.lead }}</p>
+        <div class="loop"><h4>{{ c.ai_loop }}</h4>{{ bullets(k.loop_list) }}</div>
+        {{ facts(P.locallytrip) }}
+      </div>
+    </article>
+    {{ flow('locallytrip') }}
+
+    {%- set k = c.cases.etalase %}
+    <article class="case" id="etalase">
+      <div class="visual"><div class="tilt" data-tilt="left">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>etalase.online</span></div>
+          <img src="/assets/etalase.webp" width="1200" height="630" loading="lazy" alt="{{ k.alt }}"></div>
+      </div></div>
+      <div class="text reveal">
+        <h3>etalase.online</h3>
+        <p class="domains"><a href="https://etalase.online">etalase.online</a></p>
+        <p class="lead">{{ k.lead }}</p>
+        {{ bullets(k.bullets) }}
+        <div class="loop"><h4>{{ c.ai_loop }}</h4><p>{{ k.loop }}</p></div>
+        {{ facts(P.etalase) }}
+      </div>
+    </article>
+    {{ flow('etalase') }}
+
+    {%- set k = c.cases.asistencuan %}
+    <article class="case flip" id="asistencuan">
+      <div class="visual"><div class="tilt" data-tilt="right">
+        <div class="chat" role="img" aria-label="{{ k.chat_label }}">
+          <div class="who">{{ c.chat_who }}</div>
+          {%- for b, t in c.chat %}
+          <div class="bubble{{ '' if loop.first else ' ai-made' }}"><b>{{ b }}</b>{{ t }}</div>
+          {%- endfor %}
+          <div class="note">{{ c.illus_note }}</div>
+        </div>
+      </div></div>
+      <div class="text reveal">
+        <h3>AsistenCuan</h3>
+        <p class="domains"><a href="https://asistencuan.shop">asistencuan.shop</a></p>
+        <p class="lead">{{ k.lead }}</p>
+        <div class="loop"><h4>{{ c.ai_loop }}</h4><p>{{ k.loop }}</p></div>
+        {{ bullets(k.bullets) }}
+        {{ facts(P.asistencuan) }}
+      </div>
+    </article>
+    {{ flow('asistencuan') }}
+
+    {%- set k = c.cases.forwarding %}
+    <article class="case" id="forwarding">
+      <div class="visual"><div class="tilt" data-tilt="left">
+        <img class="floaty" src="/assets/forwarding.webp" width="1006" height="628" loading="lazy" alt="{{ k.alt }}">
+      </div></div>
+      <div class="text reveal">
+        <h3>SistemForwarding</h3>
+        <p class="domains"><a href="https://sistemforwarding.com">sistemforwarding.com</a></p>
+        <p class="lead">{{ k.lead }}</p>
+        {{ bullets(k.bullets) }}
+        <div class="loop off"><h4>{{ c.no_ai }}</h4><p>{{ k.loop }}</p></div>
+        {{ facts(P.forwarding) }}
+      </div>
+    </article>
+    {{ flow('forwarding') }}
+  </div>
+</section>
+
+<section class="block" id="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <h2 id="stack-title" class="reveal">{{ c.stack_h }}</h2>
+    <p class="intro reveal">{{ c.stack_intro }}</p>
+    <div class="stackgrid reveal">
+      {%- for key in ['lang', 'front', 'back', 'ai', 'infra', 'integ'] %}
+      <div{{ ' class="ai-cell"' if key == 'ai' }}><h3{{ ' class="ai"' if key == 'ai' }}>{{ c.stack_groups[key] }}</h3><ul class="chips">{% for t in stack[key] %}<li>{{ t }}</li>{% endfor %}</ul></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title" class="reveal">{{ c.faq_h }}</h2>
+    <div class="faq reveal">
+      {%- for q, a in c.faq %}
+      <details{{ ' open' if loop.first }}><summary>{{ q }}</summary><p>{{ a }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title" class="reveal">{{ c.contact_h }}</h2>
+    <p class="reveal">{{ c.contact_p }}</p>
+    <div class="ways reveal">
+      <a class="btn" href="mailto:{{ email }}">{{ c.email_me }}</a>
+      <a href="{{ github }}" rel="me">GitHub</a>
+      <a href="{{ youtube }}" rel="me">{{ c.yt }}</a>
+    </div>
+    <footer>{{ c.footer }} <span class="updated">{{ c.updated }}: <time datetime="{{ updated }}">{{ c.date_fmt }}</time></span></footer>
+  </div>
+</section>
+</main>
+
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>
