@@ -27,7 +27,7 @@ def jsonld(c):
          "inLanguage": c["lang"], "isPartOf": {"@id": C.SITE + "/#website"}, "mainEntity": {"@id": person_id},
          "dateModified": C.UPDATED},
         {"@type": "Person", "@id": person_id, "name": "Novy L", "alternateName": "Nope Code",
-         "jobTitle": "Fullstack Engineer", "description": c["desc"], "url": C.SITE + "/", "email": "mailto:" + C.EMAIL,
+         "jobTitle": "Fullstack Engineer", "description": c["desc"], "url": C.SITE + "/",
          "image": C.SITE + "/assets/og.png",
          "address": {"@type": "PostalAddress", "addressCountry": "ID"},
          "knowsLanguage": ["en", "id"], "knowsAbout": knows + ["Fullstack development", "AI engineering", "Multi-tenant SaaS"],
@@ -73,7 +73,7 @@ lines = [
     "# Novy L (Nope Code)", "",
     "> " + e["desc"], "",
     "Fullstack engineer based in Indonesia, 20+ years building software. Works in English and Bahasa Indonesia.",
-    f"Contact: {C.EMAIL}. Open to fully remote roles (worldwide or APAC) and relocation to Australia, the US or Europe.", "",
+    f"Contact: use the contact button at {C.SITE}/#contact. Open to fully remote roles (worldwide or APAC) and relocation to Australia, the US or Europe.", "",
     "## Pages", f"- [Portfolio (English)]({C.SITE}/)", f"- [Portfolio (Bahasa Indonesia)]({C.SITE}/id/)", "",
     "## Systems in production (each built solo)",
 ]

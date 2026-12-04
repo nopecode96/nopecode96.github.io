@@ -3,7 +3,7 @@
 > Novy L is a fullstack engineer from Indonesia with 20+ years of experience. Five production systems built solo, three with AI in the loop. Open to remote and relocation roles.
 
 Fullstack engineer based in Indonesia, 20+ years building software. Works in English and Bahasa Indonesia.
-Contact: nopecode96@gmail.com. Open to fully remote roles (worldwide or APAC) and relocation to Australia, the US or Europe.
+Contact: use the contact button at https://nopecode96.github.io/#contact. Open to fully remote roles (worldwide or APAC) and relocation to Australia, the US or Europe.
 
 ## Pages
 - [Portfolio (English)](https://nopecode96.github.io/)
@@ -38,7 +38,7 @@ Contact: nopecode96@gmail.com. Open to fully remote roles (worldwide or APAC) an
 - Q: How does Novy L use AI in production?
   A: Only where a fallback exists. Every model call can degrade to a simpler path, generated output must fit a validated schema, payouts and legal questions go to a human, and money and signed documents stay in deterministic, tested code.
 - Q: Is Novy L available for remote work or relocation?
-  A: Yes. Novy is open to fully remote roles worldwide or in APAC, and to relocation to Australia, the United States or Europe. The fastest way to get in touch is nopecode96@gmail.com.
+  A: Yes. Novy is open to fully remote roles worldwide or in APAC, and to relocation to Australia, the United States or Europe. The quickest way to get in touch is the contact button on this page.
 - Q: Can I see the code?
   A: Most repositories are private. Novy is happy to walk through the code of any system on this page during a call.
 

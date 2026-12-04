@@ -2,6 +2,13 @@ const LANG = document.documentElement.lang === 'id' ? 'id' : 'en';
 const T = (en, id) => (LANG === 'id' ? id : en);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Email is assembled only when the button is used, so it is not in the page text */
+document.querySelectorAll('[data-mail]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  const [u, d] = a.dataset.mail.split('|').map((x) => [...x].reverse().join(''));
+  location.href = 'mailto:' + u + '@' + d;
+}));
+
 /* Reveal on scroll, and start the chat sequence when it is seen */
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in', 'play'); io.unobserve(e.target); }

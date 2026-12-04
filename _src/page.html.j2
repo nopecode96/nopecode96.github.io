@@ -60,7 +60,7 @@
     <p class="avail">{{ c.avail }}</p>
     <div class="actions">
       <a class="btn" href="#work">{{ c.cta }}</a>
-      <a href="mailto:{{ email }}">{{ email }}</a>
+      <a href="#contact">{{ c.contact_link }}</a>
     </div>
     <div class="legend" aria-hidden="true"><span class="k-ai">{{ c.legend_ai }}</span><span class="k-core">{{ c.legend_core }}</span></div>
   </div>
@@ -244,7 +244,7 @@
     <h2 id="contact-title" class="reveal">{{ c.contact_h }}</h2>
     <p class="reveal">{{ c.contact_p }}</p>
     <div class="ways reveal">
-      <a class="btn" href="mailto:{{ email }}">{{ c.email_me }}</a>
+      <a class="btn" href="#contact" data-mail="{{ email.split('@')[0][::-1] }}|{{ email.split('@')[1][::-1] }}">{{ c.email_me }}</a>
       <a href="{{ github }}" rel="me">GitHub</a>
       <a href="{{ youtube }}" rel="me">{{ c.yt }}</a>
     </div>
