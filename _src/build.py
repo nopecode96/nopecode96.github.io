@@ -73,7 +73,7 @@ lines = [
     "# Novy L (Nope Code)", "",
     "> " + e["desc"], "",
     "Fullstack engineer based in Indonesia, 20+ years building software. Works in English and Bahasa Indonesia.",
-    f"Contact: use the contact button at {C.SITE}/#contact. Open to fully remote roles (worldwide or APAC) and relocation to Australia, the US or Europe.", "",
+    f"Contact: use the contact button at {C.SITE}/#contact. Open to fully remote roles (worldwide or APAC) and relocation abroad.", "",
     "## Pages", f"- [Portfolio (English)]({C.SITE}/)", f"- [Portfolio (Bahasa Indonesia)]({C.SITE}/id/)", "",
     "## Systems in production (each built solo)",
 ]
