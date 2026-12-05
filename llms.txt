@@ -53,6 +53,6 @@ Contact: use the contact button at https://nopecode96.github.io/#contact. Open t
 
 ## Links
 - GitHub: https://github.com/nopecode96
-- YouTube: https://www.youtube.com/channel/UCLTIqfXvR_JRcMXz7K6lB8A
+- YouTube: https://www.youtube.com/@nopecode96
 
 Last updated: 2026-12-04

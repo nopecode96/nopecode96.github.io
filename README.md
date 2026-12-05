@@ -46,5 +46,5 @@ python3 -m http.server 8000
 ## Contact
 
 - GitHub: https://github.com/nopecode96
-- YouTube: https://www.youtube.com/channel/UCLTIqfXvR_JRcMXz7K6lB8A
+- YouTube: https://www.youtube.com/@nopecode96
 - Email: nopecode96@gmail.com

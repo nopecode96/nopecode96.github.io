@@ -3,7 +3,7 @@ SITE = "https://nopecode96.github.io"
 UPDATED = "2026-12-04"
 EMAIL = "nopecode96@gmail.com"
 GITHUB = "https://github.com/nopecode96"
-YOUTUBE = "https://www.youtube.com/channel/UCLTIqfXvR_JRcMXz7K6lB8A"
+YOUTUBE = "https://www.youtube.com/@nopecode96"
 
 STACK = {
     "lang": ["TypeScript", "JavaScript", "Python", "Dart", "SQL"],
